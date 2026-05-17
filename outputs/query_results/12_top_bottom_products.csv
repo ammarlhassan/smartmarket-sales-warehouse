@@ -1,0 +1,21 @@
+performance_group,product_name,category,total_revenue,total_profit,units_sold
+Top 10 by revenue,HomeTech Phones Item 007,Electronics,494485.49,85803.65,56
+Top 10 by revenue,TechNova Phones Item 136,Electronics,443158.12,66290.3,49
+Top 10 by revenue,TechNova Accessories Item 061,Electronics,371259.93,57167.95,67
+Top 10 by revenue,Voltix Phones Item 043,Electronics,336653.75,61981.03,73
+Top 10 by revenue,HomeTech Accessories Item 042,Electronics,321811.05,100135.09,44
+Top 10 by revenue,Voltix Phones Item 010,Electronics,315431.18,102337.44,58
+Top 10 by revenue,HomeTech Small Appliances Item 124,Electronics,228557.17,70412.82,65
+Top 10 by revenue,HomeTech Audio Item 098,Electronics,224435.11,62529.79,43
+Top 10 by revenue,CottonLine Women Item 102,Clothing,221916.64,84230.44,123
+Top 10 by revenue,HomeTech Phones Item 139,Electronics,213956.06,32773.12,34
+Bottom 10 by revenue,BakeHouse Dairy Item 117,Food,5676.98,1699.38,176
+Bottom 10 by revenue,CookMate Decor Item 133,Home Supplies,5360.59,1800.26,64
+Bottom 10 by revenue,PureDrop Coffee Item 094,Beverages,5247.19,2180.59,95
+Bottom 10 by revenue,TeaTime Juice Item 123,Beverages,4829.42,1276.22,141
+Bottom 10 by revenue,CoolSip Soft Drinks Item 115,Beverages,4431.33,1581.95,245
+Bottom 10 by revenue,PureDrop Coffee Item 096,Beverages,3700.65,945.45,105
+Bottom 10 by revenue,HomeNest Kitchen Item 013,Home Supplies,3462.05,1653.68,71
+Bottom 10 by revenue,GoldenGrain Bakery Item 004,Food,3439.38,1069.22,106
+Bottom 10 by revenue,PureDrop Juice Item 054,Beverages,3398.06,1004.31,125
+Bottom 10 by revenue,CleanPro Kitchen Item 130,Home Supplies,2411.44,978.32,53

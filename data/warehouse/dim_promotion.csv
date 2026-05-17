@@ -1,0 +1,10 @@
+promotion_key,promotion_id,promotion_name,discount_type,discount_rate,start_date,end_date
+1,PROMO00,No Promotion,None,0.0,2025-01-01,2025-12-31
+2,PROMO01,January Essentials,Seasonal,0.08,2025-01-01,2025-01-31
+3,PROMO02,Ramadan Family Basket,Seasonal,0.12,2025-03-01,2025-03-31
+4,PROMO03,Eid Fashion Offers,Category,0.15,2025-04-01,2025-04-20
+5,PROMO04,Summer Cooling,Seasonal,0.1,2025-06-01,2025-07-15
+6,PROMO05,Back to School,Campaign,0.09,2025-09-01,2025-09-30
+7,PROMO06,White Friday,Campaign,0.18,2025-11-20,2025-11-30
+8,PROMO07,Year End Rewards,Loyalty,0.11,2025-12-15,2025-12-31
+9,PROMO08,Digital Checkout Saver,Channel,0.05,2025-01-01,2025-12-31

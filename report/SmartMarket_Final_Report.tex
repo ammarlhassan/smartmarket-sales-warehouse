@@ -1,0 +1,739 @@
+% =====================================================================
+%  SmartMarket Sales Analytics Warehouse -- CSE322 Big Data Analytics
+%  Final Report (LaTeX rewrite)
+%  Compile:  pdflatex SmartMarket_Final_Report.tex   (run twice for TOC)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{shapes.multipart,positioning,arrows.meta,fit,backgrounds,calc}
+
+% ---------------------------------------------------------------- colours
+\definecolor{smk}{HTML}{1F3A5F}      % deep navy -- primary
+\definecolor{smkacc}{HTML}{2E86AB}   % accent blue
+\definecolor{smkfact}{HTML}{B5651D}  % fact tables (amber)
+\definecolor{smkdim}{HTML}{2E6F8E}   % dimension tables (teal-blue)
+\definecolor{rowgray}{HTML}{EEF2F6}
+\definecolor{barline}{HTML}{C9D4DF}
+
+% ---------------------------------------------------------------- graphics
+\graphicspath{{../outputs/charts/}{../screenshots/}}
+
+% ---------------------------------------------------------------- headings
+\titleformat{\section}{\color{smk}\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\color{smkacc}\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\color{smk}SmartMarket Sales Analytics Warehouse}
+\fancyhead[R]{\footnotesize\color{smk}CSE322 Big Data Analytics}
+\fancyfoot[C]{\footnotesize\thepage}
+
+\captionsetup{font=small,labelfont={bf,color=smk}}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+
+% ---------------------------------------------------------------- table helpers
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\thead}[1]{\textbf{\color{smk}#1}}
+
+% box for callouts
+\newcommand{\insightbox}[1]{%
+  \par\vspace{2pt}\noindent
+  \begin{tikzpicture}
+    \node[fill=rowgray,rounded corners=3pt,inner sep=7pt,
+          text width=\dimexpr\textwidth-16pt\relax]
+      {\footnotesize\textbf{\color{smkacc}Interpretation.~}#1};
+  \end{tikzpicture}\par\vspace{4pt}}
+
+% =====================================================================
+\begin{document}
+
+% ----------------------------------------------------------- TITLE PAGE
+\begin{titlepage}
+\centering
+\vspace*{2.2cm}
+{\color{smkacc}\rule{\textwidth}{2pt}}\\[1.0cm]
+{\Huge\bfseries\color{smk} SmartMarket Sales Analytics Warehouse}\\[0.5cm]
+{\LARGE\color{smkacc} A Dimensional Data Warehouse Built with Spark SQL}\\[0.8cm]
+{\color{smkacc}\rule{\textwidth}{2pt}}\\[1.6cm]
+
+{\large\bfseries CSE322 --- Big Data Analytics\\[0.2cm] Final Project Report}\\[2.0cm]
+
+\begin{tabular}{rl}
+\toprule
+\multicolumn{2}{c}{\textbf{Team Members}}\\
+\midrule
+Team Member 1 & Ammar Hassan --- 22100179\\
+Team Member 2 & Rewan Hany --- 22100786\\
+\bottomrule
+\end{tabular}
+
+\vfill
+{\large Report date: 16 May 2026}\\[0.4cm]
+{\footnotesize Star schema $\bullet$ 8 dimensions $\bullet$ 2 fact tables $\bullet$ 12 analytical queries}
+\end{titlepage}
+
+\tableofcontents
+\thispagestyle{fancy}
+\newpage
+
+% =====================================================================
+\section{Introduction}
+SmartMarket is a retail market chain that operates branches across several
+Egyptian cities and sells through in-store, online, and mobile channels.
+Its operational systems produce transactional data faster than they can be
+analysed, and that data is scattered across point-of-sale exports, online
+order logs, the loyalty programme, supplier files, and inventory snapshots.
+
+This project delivers a \textbf{dimensional data warehouse} that consolidates
+those operational sources into a single analytical model and queries it with
+\textbf{Apache Spark SQL}. The warehouse is organised as a \emph{star schema}:
+a small set of fact tables holds the numeric measures, while surrounding
+dimension tables describe \emph{who, what, where, when, and how} of every
+transaction. The result is a model that is simple to query, easy to explain,
+and able to answer the business questions in Section~\ref{sec:scenario}.
+
+\medskip
+\noindent\textbf{Deliverables in this package.} A runnable PySpark notebook,
+generated raw CSV sources, warehouse tables (CSV and Parquet), 12 exported
+query result files, dashboard charts, two design diagrams, this report, and
+the accompanying presentation.
+
+% =====================================================================
+\section{Business Scenario and Requirements}
+\label{sec:scenario}
+Management needs a reliable, query-friendly view of sales performance.
+The warehouse is designed to answer twelve recurring business questions:
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}p{0.6cm}L@{\hspace{1em}}p{0.6cm}L@{}}
+\toprule
+\multicolumn{2}{@{}l}{\thead{Question}} & \multicolumn{2}{l}{\thead{Question}}\\
+\midrule
+Q1 & Branch sales performance        & Q7  & Inventory attention (risk)\\
+Q2 & Category revenue and profit     & Q8  & Average order value by segment/branch\\
+Q3 & Time-based sales trends         & Q9  & Supplier profitability\\
+Q4 & Customer-segment contribution   & Q10 & Channel performance\\
+Q5 & Payment-method usage            & Q11 & Promotion effectiveness\\
+Q6 & City and region performance     & Q12 & Top and bottom products\\
+\bottomrule
+\end{tabularx}
+\caption{The twelve analytical questions the warehouse must answer.}
+\end{table}
+
+\noindent\textbf{Functional requirements.} (i)~At least one sales fact table at
+a clear grain; (ii)~at least six dimension tables including a date dimension;
+(iii)~at least 1{,}000 sales transactions and realistic master-data volumes;
+(iv)~the twelve analytical queries above, expressed in Spark SQL;
+(v)~validation of row counts and key integrity.
+
+% =====================================================================
+\section{Data Sources and Sample Data}
+Operational data is provided as eleven raw CSV files under \texttt{data/raw/}.
+The data is synthetically generated but deterministic, so every run of the
+notebook reproduces the same warehouse and the same query results. Table
+volumes comfortably exceed the assignment minimums.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\thead{Dataset} & \thead{Records} & \thead{Minimum} & \thead{Status}\\
+\midrule
+Customers                 & 150  & 100  & \textcolor{smkacc}{\textbf{Pass}}\\
+Products                  & 150  & 100  & \textcolor{smkacc}{\textbf{Pass}}\\
+Branches                  & 12   & 10   & \textcolor{smkacc}{\textbf{Pass}}\\
+Suppliers                 & 25   & 20   & \textcolor{smkacc}{\textbf{Pass}}\\
+Orders / Payments         & 1{,}250 & 1{,}000 & \textcolor{smkacc}{\textbf{Pass}}\\
+Sales line transactions   & 3{,}555 & 1{,}000 & \textcolor{smkacc}{\textbf{Pass}}\\
+Inventory snapshots       & 1{,}800 & --- & \textcolor{smkacc}{\textbf{Bonus}}\\
+\bottomrule
+\end{tabular}
+\caption{Source data volumes against the assignment minimums.}
+\end{table}
+
+% =====================================================================
+\section{Big Data Architecture}
+The architecture follows a layered (multi-zone) pipeline. Operational sources
+are ingested as immutable CSV extracts into a \emph{raw zone}, cleaned and
+type-cast into a \emph{cleaned zone}, transformed into a star-schema
+\emph{warehouse zone}, queried with Spark SQL, and finally delivered as a
+report, dashboard charts, and exported query results. Keeping each zone
+separate makes the pipeline reproducible and easy to debug: a problem can be
+traced to the exact layer where it appears.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily,
+  stage/.style={rectangle,rounded corners=4pt,draw=#1,line width=1pt,
+                top color=#1!12,bottom color=white,
+                text width=3.6cm,minimum height=4.2cm,inner sep=0pt,anchor=north},
+  hdr/.style={rectangle,rounded corners=3pt,fill=#1,text=white,font=\bfseries\small,
+              text width=3.6cm,align=center,minimum height=0.66cm},
+  flow/.style={-{Stealth[length=4mm,width=4mm]},line width=1.3pt,smk}]
+
+\def\gap{4.35cm}
+\foreach \i/\name/\col/\body [count=\c from 0] in {%
+  0/Source Systems/smk/{POS sales\\ Online orders\\ Loyalty programme\\ Product catalogue\\ Supplier files\\ Inventory records},
+  1/Ingestion/smkacc/{Batch CSV extracts\\ Schema checks\\ Landing folder\\ Audit row counts},
+  2/Raw Zone/smkdim/{\texttt{data/raw/*.csv}\\ Immutable source files\\ Minimum-volume checks},
+  3/Cleaned Zone/{teal!70!black}/{Type casting\\ Duplicate removal\\ Valid-key filtering\\ Business rules},
+  4/Warehouse Zone/smkfact/{Star schema\\ 8 dimension tables\\ \texttt{fact\_sales\_line}\\ \texttt{fact\_inventory\_snapshot}},
+  5/Spark SQL Analytics/{red!60!black}/{Temp views \& tables\\ 12 analytical queries\\ CTEs \& window ranking\\ Validation checks},
+  6/Output Layer/smk/{Report\\ Presentation\\ Dashboard charts\\ CSV query results}}
+{
+  \node[stage=\col] (s\i) at (\c*\gap,0) {};
+  \node[hdr=\col,anchor=north] at (s\i.north) {\name};
+  \node[anchor=north west,text width=3.3cm,font=\scriptsize,align=left]
+       at ([yshift=-0.85cm,xshift=0.15cm]s\i.north west) {\body};
+}
+\foreach \a/\b in {0/1,1/2,2/3,3/4,4/5,5/6}
+  { \draw[flow] (s\a.east) -- (s\b.west); }
+\end{tikzpicture}}
+\caption{SmartMarket big data architecture: a multi-zone pipeline from
+operational sources to analytical outputs.}
+\label{fig:arch}
+\end{figure}
+
+% =====================================================================
+\section{Warehouse Design}
+A \textbf{star schema} is used because it keeps the model easy to query and
+easy to explain to non-technical stakeholders. The grain of the primary fact
+table is \emph{one row per product line item within one customer order} ---
+the finest level at which sales measures are recorded. Dimension tables carry
+\textbf{surrogate keys} for stable joins, while the original operational IDs
+are kept as \textbf{natural keys} so that any warehouse row can be traced back
+to its source record.
+
+The model is technically a \emph{fact constellation}: a second fact table,
+\texttt{fact\_inventory\_snapshot} (a bonus deliverable), shares the
+\texttt{dim\_date}, \texttt{dim\_product}, and \texttt{dim\_branch}
+dimensions with the sales fact.
+
+\subsection{Tables and their purpose}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}llL@{}}
+\toprule
+\thead{Table} & \thead{Key} & \thead{Purpose}\\
+\midrule
+\texttt{fact\_sales\_line}        & \texttt{order\_line\_id}        & Sales line measures and foreign keys (primary fact)\\
+\texttt{fact\_inventory\_snapshot}& \texttt{inventory\_snapshot\_id}& Inventory risk analytics (bonus fact)\\
+\texttt{dim\_date}                & \texttt{date\_key}              & Day, month, quarter, year analysis\\
+\texttt{dim\_customer}            & \texttt{customer\_key}          & Customer and loyalty-segment analysis\\
+\texttt{dim\_product}             & \texttt{product\_key}           & Product, category, and brand analysis\\
+\texttt{dim\_branch}              & \texttt{branch\_key}            & Branch, city, and region analysis\\
+\texttt{dim\_supplier}            & \texttt{supplier\_key}          & Supplier profitability analysis\\
+\texttt{dim\_payment\_method}     & \texttt{payment\_method\_key}   & Payment-behaviour analysis\\
+\texttt{dim\_channel}             & \texttt{channel\_key}           & In-store, online, mobile analysis\\
+\texttt{dim\_promotion}           & \texttt{promotion\_key}         & Discount and promotion effectiveness\\
+\bottomrule
+\end{tabularx}
+\caption{Warehouse tables: two facts and eight dimensions.}
+\end{table}
+
+\subsection{Star schema diagram}
+Figure~\ref{fig:schema} shows the model. The sales fact sits at the centre;
+its eight dimensions radiate outward. The three dimensions shared with the
+inventory fact are placed in the band between the two facts so that every
+relationship line is short and no lines cross.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily,
+  every node/.style={font=\footnotesize},
+  ent/.style={rectangle split,rectangle split parts=2,draw=#1,line width=1pt,
+              rounded corners=2pt,rectangle split part fill={#1,white},
+              text=white,inner sep=4pt,align=left},
+  fact/.style={ent=smkfact,minimum width=4.2cm},
+  dim/.style={ent=smkdim},
+  rel/.style={smk,line width=0.9pt},
+  relinv/.style={smkfact,line width=0.9pt,densely dashed}]
+
+% --- facts -----------------------------------------------------------
+\node[fact] (fs) at (0,2.0)
+  {\bfseries fact\_sales\_line
+   \nodepart[text=black]{two}
+   \scriptsize\ttfamily
+   PK order\_line\_id\\
+   FK $\times$8: date, customer, product,\\
+   \phantom{FK $\times$8: }branch, supplier, payment,\\
+   \phantom{FK $\times$8: }channel, promotion\\[2pt]
+   \rmfamily Measures: quantity, gross\_sales,\\
+   discount, net\_sales, cost, profit};
+
+\node[fact] (fi) at (0,-9.4)
+  {\bfseries fact\_inventory\_snapshot
+   \nodepart[text=black]{two}
+   \scriptsize\ttfamily
+   PK inventory\_snapshot\_id\\
+   FK date\_key, product\_key, branch\_key\\[2pt]
+   \rmfamily Measures: on\_hand\_qty,\\
+   reorder\_threshold, stockout\_risk,\\
+   recent\_sales\_velocity\_30d};
+
+% --- dimensions: 5 around the sales fact -----------------------------
+\node[dim] (cust)  at (-8.4, 5.2)
+  {\bfseries dim\_customer\nodepart[text=black]{two}\scriptsize\ttfamily
+   PK customer\_key\\NK customer\_id\\name, city, age\_group\\segment, loyalty\_tier};
+\node[dim] (sup)   at (-3.6, 8.3)
+  {\bfseries dim\_supplier\nodepart[text=black]{two}\scriptsize\ttfamily
+   PK supplier\_key\\NK supplier\_id\\name, country, rating,\\lead\_time\_days};
+\node[dim] (pay)   at ( 2.0, 8.6)
+  {\bfseries dim\_payment\_method\nodepart[text=black]{two}\scriptsize\ttfamily
+   PK payment\_method\_key\\NK payment\_method\_id\\method, type, provider};
+\node[dim] (chan)  at ( 7.4, 5.6)
+  {\bfseries dim\_channel\nodepart[text=black]{two}\scriptsize\ttfamily
+   PK channel\_key\\NK channel\_id\\channel\_name,\\channel\_type};
+\node[dim] (promo) at ( 8.6, 0.6)
+  {\bfseries dim\_promotion\nodepart[text=black]{two}\scriptsize\ttfamily
+   PK promotion\_key\\NK promotion\_id\\name, discount\_type,\\discount\_rate};
+
+% --- shared dimensions in the band between the two facts -------------
+\node[dim] (date)  at (-6.0,-3.5)
+  {\bfseries dim\_date\nodepart[text=black]{two}\scriptsize\ttfamily
+   PK date\_key\\full\_date, day, month\\quarter, year,\\weekday, is\_weekend};
+\node[dim] (prod)  at ( 0.0,-3.7)
+  {\bfseries dim\_product\nodepart[text=black]{two}\scriptsize\ttfamily
+   PK product\_key\\NK product\_id\\name, category,\\subcategory, brand,\\unit\_price, std\_cost};
+\node[dim] (brn)   at ( 6.0,-3.5)
+  {\bfseries dim\_branch\nodepart[text=black]{two}\scriptsize\ttfamily
+   PK branch\_key\\NK branch\_id\\name, city, region,\\branch\_type};
+
+% --- relationships ---------------------------------------------------
+\foreach \d in {cust,sup,pay,chan,promo,date,prod,brn}
+  { \draw[rel] (\d) -- (fs); }
+\foreach \d in {date,prod,brn}
+  { \draw[relinv] (\d) -- (fi); }
+
+\node[font=\scriptsize\itshape,text=smk] at (8.4,-8.6)
+  {\begin{tabular}{@{}l@{}}
+   \tikz\draw[rel](0,0)--(0.7,0); \ solid: sales-fact join\\[2pt]
+   \tikz\draw[relinv](0,0)--(0.7,0); \ dashed: inventory-fact join
+   \end{tabular}};
+\end{tikzpicture}}
+\caption{SmartMarket star schema. The sales fact joins all eight dimensions;
+the inventory fact reuses \texttt{dim\_date}, \texttt{dim\_product}, and
+\texttt{dim\_branch}, forming a fact constellation.}
+\label{fig:schema}
+\end{figure}
+
+% =====================================================================
+\section{Spark SQL Implementation Steps}
+The notebook \texttt{notebooks/smartmarket\_warehouse.ipynb} builds the
+warehouse end to end in eight stages:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item Start a Spark session and define project paths.
+\item Load the eleven raw CSV source files into Spark DataFrames.
+\item Clean and type-cast operational data (dates, decimals, integers).
+\item Build dimension tables and assign surrogate keys.
+\item Build \texttt{fact\_sales\_line} and \texttt{fact\_inventory\_snapshot}
+      by joining cleaned sources to dimension surrogate keys.
+\item Register Spark SQL temporary views for every warehouse table.
+\item Run validation checks and export warehouse tables (CSV + Parquet).
+\item Run the twelve analytical Spark SQL queries and export the results.
+\end{enumerate}
+
+\noindent The analytical queries make deliberate use of \textbf{advanced SQL}:
+common table expressions (CTEs) structure multi-step logic, and window
+functions (\texttt{RANK}, \texttt{ROW\_NUMBER}) produce the ranked branch,
+supplier, and product lists.
+
+% =====================================================================
+\section{Analytical Queries and Interpretations}
+Each query below is exported in full to \texttt{outputs/query\_results/}.
+The tables here show the leading rows; monetary values are in the project
+currency unit.
+
+% ------------------------------------------------------- Q1
+\subsection{Q1 --- Branch Sales Performance}
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\textwidth}{@{}Lllrrrrr@{}}
+\toprule
+\thead{Branch} & \thead{Region} & \thead{Type} & \thead{Revenue} & \thead{Profit} & \thead{Units} & \thead{Margin \%} & \thead{Rank}\\
+\midrule
+SmartMarket Suez      & Canal         & Supermarket & 1{,}071{,}487.75 & 320{,}712.96 & 1{,}227 & 29.93 & 1\\
+SmartMarket Ismailia  & Canal         & Hypermarket & 969{,}738.42 & 314{,}078.48 & 1{,}294 & 32.39 & 2\\
+SmartMarket Port Said & Canal         & Supermarket & 966{,}002.95 & 332{,}965.14 & 1{,}282 & 34.47 & 3\\
+SmartMarket Damanhur  & Delta         & Express     & 962{,}923.59 & 304{,}506.39 & 1{,}226 & 31.62 & 4\\
+SmartMarket Cairo     & Greater Cairo & Express     & 949{,}971.17 & 306{,}018.58 & 1{,}225 & 32.21 & 5\\
+SmartMarket Hurghada  & Red Sea       & Express     & 933{,}326.92 & 308{,}036.49 & 1{,}332 & 33.00 & 6\\
+\bottomrule
+\end{tabularx}
+\caption{Top branches by total revenue (Q1).}
+\end{table}
+\insightbox{Revenue is tight across the top branches, but margin varies
+(29.9\,\%--34.5\,\%). Management can prioritise staffing and expansion at the
+highest-revenue branches while investigating local cost drivers behind the
+lower-margin performers.}
+
+% ------------------------------------------------------- Q2
+\subsection{Q2 --- Category Revenue and Profit}
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\textwidth}{@{}LLrrrr@{}}
+\toprule
+\thead{Category} & \thead{Subcategory} & \thead{Revenue} & \thead{Profit} & \thead{Units} & \thead{Margin \%}\\
+\midrule
+Electronics & Phones           & 2{,}024{,}537.82 & 414{,}941.00 & 344 & 20.50\\
+Electronics & Accessories      & 1{,}213{,}302.99 & 298{,}060.90 & 358 & 24.57\\
+Clothing    & Footwear         & 943{,}502.37 & 399{,}511.44 & 671 & 42.34\\
+Electronics & Audio            & 743{,}030.20 & 156{,}872.82 & 204 & 21.11\\
+Electronics & Small Appliances & 739{,}062.72 & 225{,}405.69 & 332 & 30.50\\
+Clothing    & Kids             & 732{,}072.15 & 306{,}354.50 & 573 & 41.85\\
+\bottomrule
+\end{tabularx}
+\caption{Revenue and profit by product category and subcategory (Q2).}
+\end{table}
+\insightbox{Electronics drives the most revenue but at thin margins
+(20--25\,\%), whereas Clothing subcategories convert to far higher margins
+(42\,\%). Shelf space, supplier negotiations, and promotion budgets should be
+weighed on profit, not revenue alone.}
+
+% ------------------------------------------------------- Q3
+\subsection{Q3 --- Time-Based Sales Trends}
+\begin{table}[H]\centering\scriptsize
+\begin{tabular}{@{}llllrrr@{}}
+\toprule
+\thead{Year} & \thead{Quarter} & \thead{Month} & \thead{Name} & \thead{Revenue} & \thead{Profit} & \thead{Orders}\\
+\midrule
+2025 & Q1 & 1 & January  & 948{,}025.48   & 313{,}362.54 & 106\\
+2025 & Q1 & 2 & February & 831{,}562.61   & 261{,}036.71 & 95\\
+2025 & Q1 & 3 & March    & 1{,}043{,}396.90 & 318{,}070.79 & 110\\
+2025 & Q2 & 4 & April    & 810{,}447.29   & 257{,}042.93 & 101\\
+2025 & Q2 & 5 & May      & 817{,}238.74   & 273{,}715.12 & 81\\
+2025 & Q2 & 6 & June     & 810{,}143.41   & 268{,}587.49 & 103\\
+\bottomrule
+\end{tabular}
+\caption{Monthly revenue, profit, and order counts (Q3, first half-year).}
+\end{table}
+\insightbox{Monthly revenue swings clearly (see Figure~\ref{fig:trend}):
+March, July, and September peak above one million, while February and the
+spring months dip. These patterns mark the periods that need inventory
+preparation and the months where campaigns help most.}
+
+% ------------------------------------------------------- Q4
+\subsection{Q4 --- Customer-Segment Contribution}
+\begin{table}[H]\centering\scriptsize
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+\thead{Segment} & \thead{Tier} & & \thead{Revenue} & \thead{Profit} & \thead{Customers} & \thead{Rev./cust.}\\
+\midrule
+Regular Shoppers   & Silver   && 4{,}111{,}337.71 & 1{,}330{,}110.56 & 61 & 67{,}398.98\\
+Value Seekers      & Bronze   && 3{,}666{,}289.23 & 1{,}209{,}733.14 & 49 & 74{,}822.23\\
+Loyal Families     & Gold     && 2{,}628{,}883.35 & 818{,}022.57 & 30 & 87{,}629.44\\
+Premium Customers  & Platinum && 677{,}137.86 & 210{,}224.68 & 10 & 67{,}713.79\\
+\bottomrule
+\end{tabular}
+\caption{Revenue contribution by customer segment and loyalty tier (Q4).}
+\end{table}
+\insightbox{Regular Shoppers contribute the most total revenue, but
+\emph{Loyal Families} spend the most per customer ($\approx$87.6k).
+Retention offers should be tuned per segment rather than broadcast as one
+generic campaign.}
+
+% ------------------------------------------------------- Q5
+\subsection{Q5 --- Payment-Method Usage}
+\begin{table}[H]\centering\scriptsize
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+\thead{Method} & \thead{Type} & \thead{Provider} & \thead{Lines} & \thead{Orders} & \thead{Revenue} & \thead{Share \%}\\
+\midrule
+Credit Card    & Card     & Visa/Mastercard         & 1{,}345 & 462 & 4{,}300{,}274.86 & 38.80\\
+Debit Card     & Card     & Meeza                   & 819 & 281 & 2{,}635{,}645.46 & 23.78\\
+Bank Transfer  & Transfer & Instant Payment Network & 438 & 146 & 1{,}753{,}877.46 & 15.82\\
+Mobile Wallet  & Wallet   & Vodafone Cash           & 484 & 173 & 1{,}270{,}145.84 & 11.46\\
+Cash           & Cash     & Branch Cashier          & 414 & 170 & 976{,}600.41 & 8.81\\
+Loyalty Points & Rewards  & SmartMarket Rewards     & 55  & 18  & 147{,}104.12 & 1.33\\
+\bottomrule
+\end{tabular}
+\caption{Revenue share by payment method (Q5).}
+\end{table}
+\insightbox{Card payments dominate (over 62\,\% of revenue). This supports
+prioritising card-checkout reliability and negotiating processing fees with
+card providers, while keeping cash and wallet options for the remaining
+third of revenue.}
+
+% ------------------------------------------------------- Q6
+\subsection{Q6 --- City and Region Performance}
+\begin{table}[H]\centering\scriptsize
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+\thead{Region} & \thead{City} & & \thead{Revenue} & \thead{Profit} & \thead{Orders} & \thead{Margin \%}\\
+\midrule
+Canal         & Suez      && 1{,}071{,}487.75 & 320{,}712.96 & 107 & 29.93\\
+Canal         & Ismailia  && 969{,}738.42 & 314{,}078.48 & 108 & 32.39\\
+Canal         & Port Said && 966{,}002.95 & 332{,}965.14 & 110 & 34.47\\
+Delta         & Damanhur  && 962{,}923.59 & 304{,}506.39 & 104 & 31.62\\
+Greater Cairo & Cairo     && 949{,}971.17 & 306{,}018.58 & 105 & 32.21\\
+Red Sea       & Hurghada  && 933{,}326.92 & 308{,}036.49 & 115 & 33.00\\
+\bottomrule
+\end{tabular}
+\caption{Performance by region and city (Q6).}
+\end{table}
+\insightbox{The Canal region holds the top three cities, making it the
+strongest candidate for additional branch investment and concentrated local
+marketing and logistics capacity.}
+
+% ------------------------------------------------------- Q7
+\subsection{Q7 --- Inventory Attention (Bonus)}
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\textwidth}{@{}LlLrrrr@{}}
+\toprule
+\thead{Product} & \thead{Category} & \thead{Branch} & \thead{On hand} & \thead{Reorder} & \thead{Velocity 30d} & \thead{Days supply}\\
+\midrule
+DailyFarm Grains Item 053 & Food          & Aswan      & 12 & 24 & 0.47 & 25.50\\
+PureDrop Water Item 116   & Beverages     & Ismailia   & 20 & 34 & 0.37 & 54.10\\
+Decorly Kitchen Item 027  & Home Supplies & Port Said  & 25 & 36 & 0.33 & 75.80\\
+CoolSip Soft Drinks 115   & Beverages     & Ismailia   & 14 & 18 & 0.30 & 46.70\\
+CoolSip Soft Drinks 145   & Beverages     & Cairo      & 23 & 29 & 0.30 & 76.70\\
+CoolSip Water Item 108    & Beverages     & Alexandria & 14 & 32 & 0.27 & 51.90\\
+\bottomrule
+\end{tabularx}
+\caption{Products below reorder threshold, ranked by sales velocity (Q7).}
+\end{table}
+\insightbox{Every listed product sits \emph{below} its reorder threshold
+while still selling. The highest-velocity items (top of the list) should be
+replenished first to avoid lost sales and customer dissatisfaction.}
+
+% ------------------------------------------------------- Q8
+\subsection{Q8 --- Average Order Value by Segment and Branch}
+\begin{table}[H]\centering\scriptsize
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+\thead{Segment} & \thead{Branch} & & \thead{Orders} & \thead{Avg. order value} & \thead{Avg. order profit}\\
+\midrule
+Premium Customers & SmartMarket Aswan     && 10 & 12{,}250.39 & 3{,}919.28\\
+Loyal Families    & SmartMarket Suez      && 24 & 11{,}982.46 & 3{,}416.18\\
+Loyal Families    & SmartMarket Port Said && 15 & 11{,}582.73 & 4{,}028.81\\
+Loyal Families    & SmartMarket Damanhur  && 23 & 11{,}174.40 & 3{,}094.28\\
+Loyal Families    & SmartMarket Ismailia  && 22 & 10{,}812.12 & 3{,}609.77\\
+Regular Shoppers  & SmartMarket Cairo     && 41 & 10{,}726.21 & 3{,}317.03\\
+\bottomrule
+\end{tabular}
+\caption{Highest average order value by segment and branch (Q8).}
+\end{table}
+\insightbox{Premium and Loyal-Family customers build the largest baskets.
+The segment/branch pairs at the top of this list are where basket-building
+offers and premium merchandising are already working and can be scaled.}
+
+% ------------------------------------------------------- Q9
+\subsection{Q9 --- Supplier Profitability}
+\begin{table}[H]\centering\scriptsize
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+\thead{Supplier} & \thead{Country} & \thead{Rating} & \thead{Revenue} & \thead{Profit} & \thead{Units} & \thead{Margin \%}\\
+\midrule
+Supplier 14 Trading & China   & 4.0 & 1{,}503{,}608.57 & 375{,}740.57 & 1{,}104 & 24.99\\
+Supplier 01 Trading & UAE     & 4.2 & 815{,}968.20   & 286{,}773.21 & 929 & 35.15\\
+Supplier 03 Trading & Germany & 4.8 & 590{,}437.95   & 252{,}123.97 & 786 & 42.70\\
+Supplier 24 Trading & UAE     & 4.9 & 1{,}209{,}566.30 & 245{,}570.82 & 640 & 20.30\\
+Supplier 08 Trading & China   & 3.3 & 644{,}156.46   & 230{,}293.14 & 885 & 35.75\\
+Supplier 11 Trading & Germany & 4.5 & 549{,}660.99   & 203{,}250.41 & 752 & 36.98\\
+\bottomrule
+\end{tabular}
+\caption{Suppliers ranked by total profit (Q9).}
+\end{table}
+\insightbox{Supplier 14 delivers the most profit on volume but the weakest
+margin (25\,\%); the German suppliers convert at 40\,\%+. Sourcing and
+negotiation effort should target the high-volume, low-margin suppliers first.}
+
+% ------------------------------------------------------- Q10
+\subsection{Q10 --- Channel Performance}
+\begin{table}[H]\centering\scriptsize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\thead{Channel} & \thead{Type} & \thead{Revenue} & \thead{Profit} & \thead{Orders} & \thead{Units} & \thead{AOV}\\
+\midrule
+In-store   & Physical & 7{,}220{,}141.92 & 2{,}308{,}083.06 & 809 & 9{,}155 & 8{,}924.77\\
+Online     & Digital  & 2{,}510{,}367.87 & 822{,}428.81 & 288 & 3{,}376 & 8{,}716.56\\
+Mobile App & Digital  & 1{,}353{,}138.36 & 437{,}579.08 & 153 & 1{,}941 & 8{,}844.04\\
+\bottomrule
+\end{tabular}
+\caption{Revenue and average order value by sales channel (Q10).}
+\end{table}
+\insightbox{In-store still generates the bulk of revenue, but average order
+value is nearly identical across all three channels ($\approx$8.7--8.9k).
+Digital channels are not lower-value --- they are simply lower-volume, which
+makes them a clear growth opportunity.}
+
+% ------------------------------------------------------- Q11
+\subsection{Q11 --- Promotion Effectiveness}
+\begin{table}[H]\centering\scriptsize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\thead{Group} & \thead{Discount type} & \thead{Revenue} & \thead{Discount} & \thead{Profit} & \thead{Orders} & \thead{Disc. \%}\\
+\midrule
+No Promotion    & None     & 6{,}275{,}105.13 & 0.00          & 2{,}146{,}112.78 & 722 & 0.00\\
+Promoted Orders & Channel  & 3{,}886{,}420.39 & 204{,}548.74  & 1{,}187{,}032.81 & 437 & 5.00\\
+Promoted Orders & Seasonal & 481{,}642.38   & 54{,}557.87   & 121{,}684.40   & 43  & 10.17\\
+Promoted Orders & Campaign & 307{,}465.03   & 36{,}839.84   & 80{,}942.68    & 30  & 10.70\\
+Promoted Orders & Category & 80{,}015.69    & 14{,}120.43   & 18{,}569.00    & 13  & 15.00\\
+Promoted Orders & Loyalty  & 52{,}999.53    & 6{,}550.52    & 13{,}749.28    & 5   & 11.00\\
+\bottomrule
+\end{tabular}
+\caption{Revenue, discount cost, and profit by promotion type (Q11).}
+\end{table}
+\insightbox{Channel promotions at a modest 5\,\% discount move the most
+promoted revenue while keeping profit healthy. Deeper Category and Loyalty
+discounts (11--15\,\%) reach far fewer orders --- discount depth should be
+monitored so promotions lift revenue without eroding margin.}
+
+% ------------------------------------------------------- Q12
+\subsection{Q12 --- Top and Bottom Products}
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\textwidth}{@{}lLlrrr@{}}
+\toprule
+\thead{Group} & \thead{Product} & \thead{Category} & \thead{Revenue} & \thead{Profit} & \thead{Units}\\
+\midrule
+Top 10 by revenue & HomeTech Phones Item 007       & Electronics & 494{,}485.49 & 85{,}803.65  & 56\\
+Top 10 by revenue & TechNova Phones Item 136       & Electronics & 443{,}158.12 & 66{,}290.30  & 49\\
+Top 10 by revenue & TechNova Accessories Item 061  & Electronics & 371{,}259.93 & 57{,}167.95  & 67\\
+Top 10 by revenue & Voltix Phones Item 043         & Electronics & 336{,}653.75 & 61{,}981.03  & 73\\
+Top 10 by revenue & HomeTech Accessories Item 042  & Electronics & 321{,}811.05 & 100{,}135.09 & 44\\
+Top 10 by revenue & Voltix Phones Item 010         & Electronics & 315{,}431.18 & 102{,}337.44 & 58\\
+\bottomrule
+\end{tabularx}
+\caption{Highest-revenue products (Q12).}
+\end{table}
+\insightbox{The revenue leaderboard is entirely Electronics. The full export
+also lists the bottom products; together the two lists guide replenishment,
+assortment cleanup, and product-level marketing.}
+
+% =====================================================================
+\section{Dashboard and Bonus Analytics}
+Beyond the required deliverables, the project adds: a second fact table for
+\textbf{inventory risk}, a set of \textbf{dashboard-style KPI charts},
+\textbf{advanced SQL} (CTEs and window functions), and \textbf{exported CSV}
+result files for every query. Two representative charts are shown below.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.49\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{monthly_revenue_trend.png}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{category_revenue.png}
+\end{minipage}
+\caption{Dashboard visuals: monthly net-sales trend (left) and revenue by
+product category (right).}
+\label{fig:trend}
+\end{figure}
+
+% =====================================================================
+\section{Validation}
+Before export, the notebook checks every functional requirement. All eleven
+checks pass.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\thead{Requirement} & \thead{Actual} & \thead{Status}\\
+\midrule
+Customers $\geq$ 100        & 150               & \textcolor{smkacc}{\textbf{Pass}}\\
+Products $\geq$ 100         & 150               & \textcolor{smkacc}{\textbf{Pass}}\\
+Branches $\geq$ 10          & 12                & \textcolor{smkacc}{\textbf{Pass}}\\
+Suppliers $\geq$ 20         & 25                & \textcolor{smkacc}{\textbf{Pass}}\\
+Sales transactions $\geq$ 1{,}000 & 3{,}555     & \textcolor{smkacc}{\textbf{Pass}}\\
+Payments/orders $\geq$ 1{,}000    & 1{,}250     & \textcolor{smkacc}{\textbf{Pass}}\\
+At least one sales fact     & \texttt{fact\_sales\_line} & \textcolor{smkacc}{\textbf{Pass}}\\
+At least six dimensions     & 8                 & \textcolor{smkacc}{\textbf{Pass}}\\
+Date dimension present      & \texttt{dim\_date}& \textcolor{smkacc}{\textbf{Pass}}\\
+Bonus inventory fact        & 1{,}800 rows      & \textcolor{smkacc}{\textbf{Pass}}\\
+Analytical queries          & 12                & \textcolor{smkacc}{\textbf{Pass}}\\
+\bottomrule
+\end{tabular}
+\caption{Validation results --- all requirements satisfied.}
+\end{table}
+
+% =====================================================================
+\section{Findings and Recommendations}
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+\item \textbf{Replenish high-velocity, low-stock products first} to cut lost
+      sales --- the Q7 list is the priority queue for purchasing.
+\item \textbf{Allocate shelf space and supplier focus on profit, not revenue}:
+      Clothing converts at 40\,\%+ margin versus 20--25\,\% for Electronics.
+\item \textbf{Use branch and regional rankings} to plan staffing, local
+      campaigns, and expansion --- the Canal region is the strongest.
+\item \textbf{Target loyalty campaigns by customer segment} instead of one
+      generic offer; per-customer value differs sharply between segments.
+\item \textbf{Monitor promotion depth}: 5\,\% channel discounts lift revenue
+      profitably, while deeper discounts reach few orders and erode margin.
+\item \textbf{Grow the digital channels}: online and mobile match in-store on
+      average order value but trail badly on volume.
+\end{enumerate}
+
+% =====================================================================
+\section{Challenges}
+The main design challenges were: (i)~choosing a single clear fact grain and
+holding to it; (ii)~keeping the diagrams synchronised with the actual Spark
+tables as the model evolved; (iii)~generating synthetic data that is both
+realistic and large enough to satisfy the volume requirements; and
+(iv)~designing queries that genuinely answer business questions --- using
+CTEs and window functions --- rather than plain \texttt{SELECT} statements.
+
+% =====================================================================
+\section{Team Contribution}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}llL@{}}
+\toprule
+\thead{Team member} & \thead{Student ID} & \thead{Responsibilities}\\
+\midrule
+Ammar Hassan & 22100179 & Warehouse design, Spark transformations, validation, and analytical queries\\
+Rewan Hany   & 22100786 & Data generation, diagrams, report, presentation, and dashboard visuals\\
+\bottomrule
+\end{tabularx}
+\caption{Team member responsibilities.}
+\end{table}
+
+% =====================================================================
+\section{Conclusion}
+The SmartMarket warehouse satisfies every assignment requirement: a star
+schema with two fact tables and eight dimensions, more than 3{,}500 sales
+transactions, twelve Spark SQL analytical queries, and full validation. It
+also adds bonus value through an inventory-risk fact table, dashboard charts,
+advanced SQL techniques, and exported query results. The model turns
+scattered operational CSV data into a single, query-friendly source of
+analytical truth for SmartMarket management.
+
+% =====================================================================
+\section{References}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item Apache Spark Documentation. \url{https://spark.apache.org/docs/latest/}
+\item PySpark Installation Guide.
+      \url{https://spark.apache.org/docs/latest/api/python/getting_started/install.html}
+\item Kimball, R. \& Ross, M. \emph{The Data Warehouse Toolkit:
+      The Definitive Guide to Dimensional Modeling}, 3rd ed., Wiley.
+\end{enumerate}
+
+\end{document}

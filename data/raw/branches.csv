@@ -1,0 +1,13 @@
+branch_id,branch_name,city,region,branch_type,opening_date,floor_area_sqm
+B001,SmartMarket Cairo,Cairo,Greater Cairo,Express,2023-03-11,2400
+B002,SmartMarket Giza,Giza,Greater Cairo,Express,2022-02-24,2477
+B003,SmartMarket Alexandria,Alexandria,North Coast,Supermarket,2018-07-02,2873
+B004,SmartMarket Mansoura,Mansoura,Delta,Hypermarket,2022-08-23,2680
+B005,SmartMarket Tanta,Tanta,Delta,Supermarket,2022-12-19,2626
+B006,SmartMarket Ismailia,Ismailia,Canal,Hypermarket,2018-07-29,3568
+B007,SmartMarket Port Said,Port Said,Canal,Supermarket,2019-07-24,1588
+B008,SmartMarket Luxor,Luxor,Upper Egypt,Hypermarket,2021-03-26,2640
+B009,SmartMarket Aswan,Aswan,Upper Egypt,Supermarket,2019-11-21,1084
+B010,SmartMarket Hurghada,Hurghada,Red Sea,Express,2020-10-28,3463
+B011,SmartMarket Suez,Suez,Canal,Supermarket,2020-05-31,1280
+B012,SmartMarket Damanhur,Damanhur,Delta,Express,2019-02-12,3372

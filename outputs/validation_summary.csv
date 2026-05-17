@@ -1,0 +1,12 @@
+requirement,actual,status
+Customers at least 100,150,PASS
+Products at least 100,150,PASS
+Branches at least 10,12,PASS
+Suppliers at least 20,25,PASS
+Sales transactions at least 1000,3555,PASS
+Payments/orders at least 1000,1250,PASS
+At least one sales fact,fact_sales_line,PASS
+At least six dimensions,8,PASS
+Date dimension,dim_date,PASS
+Bonus inventory fact,1800,PASS
+Analytical queries,12,PASS

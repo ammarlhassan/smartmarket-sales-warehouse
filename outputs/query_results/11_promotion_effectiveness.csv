@@ -1,0 +1,7 @@
+promotion_group,discount_type,total_revenue,total_discount,total_profit,orders,discount_rate_observed_pct
+No Promotion,None,6275105.13,0.0,2146112.78,722,0.0
+Promoted Orders,Channel,3886420.39,204548.74,1187032.81,437,5.0
+Promoted Orders,Seasonal,481642.38,54557.87,121684.4,43,10.17
+Promoted Orders,Campaign,307465.03,36839.84,80942.68,30,10.7
+Promoted Orders,Category,80015.69,14120.43,18569.0,13,15.0
+Promoted Orders,Loyalty,52999.53,6550.52,13749.28,5,11.0

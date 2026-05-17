@@ -1,0 +1,7 @@
+payment_method_key,payment_method_id,payment_method,provider,payment_type
+1,PM01,Cash,Branch Cashier,Cash
+2,PM02,Credit Card,Visa/Mastercard,Card
+3,PM03,Debit Card,Meeza,Card
+4,PM04,Mobile Wallet,Vodafone Cash,Wallet
+5,PM05,Bank Transfer,Instant Payment Network,Transfer
+6,PM06,Loyalty Points,SmartMarket Rewards,Rewards

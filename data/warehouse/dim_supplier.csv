@@ -1,0 +1,26 @@
+supplier_key,supplier_id,supplier_name,supplier_country,supplier_rating,lead_time_days
+1,S001,Supplier 01 Trading,UAE,4.2,10
+2,S002,Supplier 02 Trading,Turkey,4.1,18
+3,S003,Supplier 03 Trading,Germany,4.8,12
+4,S004,Supplier 04 Trading,Turkey,4.7,11
+5,S005,Supplier 05 Trading,Germany,3.9,18
+6,S006,Supplier 06 Trading,Turkey,4.5,16
+7,S007,Supplier 07 Trading,UAE,3.4,18
+8,S008,Supplier 08 Trading,China,3.3,16
+9,S009,Supplier 09 Trading,Turkey,3.2,5
+10,S010,Supplier 10 Trading,UAE,4.9,15
+11,S011,Supplier 11 Trading,Germany,4.5,13
+12,S012,Supplier 12 Trading,Saudi Arabia,3.9,18
+13,S013,Supplier 13 Trading,UAE,3.7,8
+14,S014,Supplier 14 Trading,China,4.0,6
+15,S015,Supplier 15 Trading,Germany,4.0,5
+16,S016,Supplier 16 Trading,Turkey,4.1,16
+17,S017,Supplier 17 Trading,China,4.7,4
+18,S018,Supplier 18 Trading,Germany,4.4,3
+19,S019,Supplier 19 Trading,Turkey,3.6,9
+20,S020,Supplier 20 Trading,Germany,4.7,6
+21,S021,Supplier 21 Trading,Saudi Arabia,3.9,9
+22,S022,Supplier 22 Trading,Saudi Arabia,3.9,8
+23,S023,Supplier 23 Trading,China,4.3,12
+24,S024,Supplier 24 Trading,UAE,4.9,16
+25,S025,Supplier 25 Trading,Turkey,3.5,18

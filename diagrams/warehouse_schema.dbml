@@ -1,0 +1,29 @@
+Table fact_sales_line {
+  order_line_id varchar [pk]
+  order_id varchar
+  date_key int [ref: > dim_date.date_key]
+  customer_key int [ref: > dim_customer.customer_key]
+  product_key int [ref: > dim_product.product_key]
+  branch_key int [ref: > dim_branch.branch_key]
+  supplier_key int [ref: > dim_supplier.supplier_key]
+  payment_method_key int [ref: > dim_payment_method.payment_method_key]
+  channel_key int [ref: > dim_channel.channel_key]
+  promotion_key int [ref: > dim_promotion.promotion_key]
+  quantity int
+  gross_sales decimal
+  discount_amount decimal
+  net_sales decimal
+  cost_amount decimal
+  profit_amount decimal
+}
+
+Table fact_inventory_snapshot {
+  inventory_snapshot_id varchar [pk]
+  date_key int [ref: > dim_date.date_key]
+  product_key int [ref: > dim_product.product_key]
+  branch_key int [ref: > dim_branch.branch_key]
+  on_hand_qty int
+  reorder_threshold int
+  stockout_risk_flag varchar
+  recent_sales_velocity_30d decimal
+}

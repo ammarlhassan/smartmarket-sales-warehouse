@@ -1,0 +1,13 @@
+branch_name,city,region,branch_type,total_revenue,total_profit,units_sold,orders,profit_margin_pct,revenue_rank
+SmartMarket Suez,Suez,Canal,Supermarket,1071487.75,320712.96,1227,107,29.93,1
+SmartMarket Ismailia,Ismailia,Canal,Hypermarket,969738.42,314078.48,1294,108,32.39,2
+SmartMarket Port Said,Port Said,Canal,Supermarket,966002.95,332965.14,1282,110,34.47,3
+SmartMarket Damanhur,Damanhur,Delta,Express,962923.59,304506.39,1226,104,31.62,4
+SmartMarket Cairo,Cairo,Greater Cairo,Express,949971.17,306018.58,1225,105,32.21,5
+SmartMarket Hurghada,Hurghada,Red Sea,Express,933326.92,308036.49,1332,115,33.0,6
+SmartMarket Aswan,Aswan,Upper Egypt,Supermarket,927733.51,297020.54,1197,97,32.02,7
+SmartMarket Mansoura,Mansoura,Delta,Hypermarket,924418.66,294722.84,1149,99,31.88,8
+SmartMarket Luxor,Luxor,Upper Egypt,Hypermarket,898266.85,282879.05,1173,103,31.49,9
+SmartMarket Tanta,Tanta,Delta,Supermarket,861005.8,284647.03,1105,96,33.06,10
+SmartMarket Alexandria,Alexandria,North Coast,Supermarket,857413.9,263920.2,1162,109,30.78,11
+SmartMarket Giza,Giza,Greater Cairo,Express,761358.63,258583.25,1100,97,33.96,12

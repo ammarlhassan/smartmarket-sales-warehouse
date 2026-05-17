@@ -1,0 +1,12 @@
+erDiagram
+    DIM_DATE ||--o{ FACT_SALES_LINE : date_key
+    DIM_CUSTOMER ||--o{ FACT_SALES_LINE : customer_key
+    DIM_PRODUCT ||--o{ FACT_SALES_LINE : product_key
+    DIM_BRANCH ||--o{ FACT_SALES_LINE : branch_key
+    DIM_SUPPLIER ||--o{ FACT_SALES_LINE : supplier_key
+    DIM_PAYMENT_METHOD ||--o{ FACT_SALES_LINE : payment_method_key
+    DIM_CHANNEL ||--o{ FACT_SALES_LINE : channel_key
+    DIM_PROMOTION ||--o{ FACT_SALES_LINE : promotion_key
+    DIM_DATE ||--o{ FACT_INVENTORY_SNAPSHOT : date_key
+    DIM_PRODUCT ||--o{ FACT_INVENTORY_SNAPSHOT : product_key
+    DIM_BRANCH ||--o{ FACT_INVENTORY_SNAPSHOT : branch_key

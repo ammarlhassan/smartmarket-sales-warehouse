@@ -1,0 +1,5 @@
+customer_segment,loyalty_tier,total_revenue,total_profit,customers,orders,revenue_per_customer
+Regular Shoppers,Silver,4111337.71,1330110.56,61,476,67398.98
+Value Seekers,Bronze,3666289.23,1209733.14,49,418,74822.23
+Loyal Families,Gold,2628883.35,818022.57,30,273,87629.45
+Premium Customers,Platinum,677137.86,210224.68,10,83,67713.79

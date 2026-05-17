@@ -1,0 +1,7 @@
+payment_method,payment_type,provider,transaction_lines,orders,total_revenue,revenue_share_pct
+Credit Card,Card,Visa/Mastercard,1345,462,4300274.86,38.8
+Debit Card,Card,Meeza,819,281,2635645.46,23.78
+Mobile Wallet,Wallet,Vodafone Cash,484,173,1270145.84,11.46
+Cash,Cash,Branch Cashier,414,170,976600.41,8.81
+Bank Transfer,Transfer,Instant Payment Network,438,146,1753877.46,15.82
+Loyalty Points,Rewards,SmartMarket Rewards,55,18,147104.12,1.33

@@ -1,0 +1,331 @@
+% =====================================================================
+%  SmartMarket Sales Analytics Warehouse -- CSE322 Big Data Analytics
+%  Final Presentation (LaTeX / Beamer rewrite)
+%  Compile:  pdflatex SmartMarket_Final_Presentation.tex   (run twice)
+% =====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.multipart,positioning,arrows.meta,calc}
+
+\graphicspath{{../outputs/charts/}}
+
+% ---------------------------------------------------------------- colours
+\definecolor{smk}{HTML}{1F3A5F}
+\definecolor{smkacc}{HTML}{2E86AB}
+\definecolor{smkfact}{HTML}{B5651D}
+\definecolor{smkdim}{HTML}{2E6F8E}
+\definecolor{rowgray}{HTML}{EEF2F6}
+
+% ---------------------------------------------------------------- theme
+\usetheme{default}
+\useinnertheme{rectangles}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{structure}{fg=smk}
+\setbeamercolor{frametitle}{fg=white,bg=smk}
+\setbeamercolor{title}{fg=smk}
+\setbeamercolor{itemize item}{fg=smkacc}
+\setbeamercolor{itemize subitem}{fg=smkacc}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{title}{series=\bfseries,size=\Large}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=0.5cm]{frametitle}
+    \insertframetitle
+  \end{beamercolorbox}}
+\setbeamertemplate{itemize item}{\small\raise0.5pt\hbox{\textbullet}}
+\setbeamertemplate{footline}{%
+  \hfill\usebeamercolor[fg]{structure}%
+  \footnotesize\,SmartMarket Warehouse \;|\; \insertframenumber/\inserttotalframenumber\,\;\vspace{2pt}}
+
+\newcommand{\kpi}[2]{%
+  \begin{beamercolorbox}[rounded=true,wd=2.7cm,ht=2.0cm,center]{}%
+    \vspace{2pt}{\color{smkacc}\bfseries\Large #1}\\[2pt]
+    {\footnotesize #2}\vspace{4pt}
+  \end{beamercolorbox}}
+
+\title{SmartMarket Sales Analytics Warehouse}
+\subtitle{A Dimensional Data Warehouse Built with Spark SQL}
+\author{Ammar Hassan (22100179) \quad\textbar\quad Rewan Hany (22100786)}
+\institute{CSE322 --- Big Data Analytics \quad Final Project}
+\date{16 May 2026}
+
+\begin{document}
+
+% ============================================================ slide 1
+\begin{frame}[plain]
+  \centering
+  \vspace{0.6cm}
+  {\color{smkacc}\rule{\textwidth}{2pt}}\\[0.7cm]
+  {\Large\bfseries\color{smk} SmartMarket Sales Analytics Warehouse}\\[0.35cm]
+  {\large\color{smkacc} A Dimensional Data Warehouse Built with Spark SQL}\\[0.5cm]
+  {\color{smkacc}\rule{\textwidth}{2pt}}\\[1.0cm]
+  {\bfseries CSE322 --- Big Data Analytics \;\textbar\; Final Project}\\[0.8cm]
+  {\large Ammar Hassan --- 22100179 \;\textbar\; Rewan Hany --- 22100786}\\[0.6cm]
+  {\footnotesize 16 May 2026}
+\end{frame}
+
+% ============================================================ slide 2
+\begin{frame}{Business Scenario}
+  \begin{itemize}
+    \item SmartMarket is a retail chain operating branches across several
+          Egyptian cities and selling in-store, online, and on mobile.
+    \item Management needs reliable insight into sales, customers, products,
+          branches, payments, suppliers, and inventory.
+    \item Operational data is scattered across POS exports, online orders,
+          the loyalty programme, supplier files, and inventory snapshots.
+    \item \textbf{The project consolidates that data into a single
+          dimensional warehouse, queried with Spark SQL.}
+  \end{itemize}
+\end{frame}
+
+% ============================================================ slide 3
+\begin{frame}{Business Questions}
+  The warehouse is designed to answer twelve recurring questions:
+  \vspace{0.3cm}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item Which branches, cities, and regions perform best?
+        \item Which categories, suppliers, and products earn the most
+              revenue and profit?
+        \item How do monthly and quarterly sales change?
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item Which customer segments, payment methods, and channels
+              matter most?
+        \item Which products need inventory attention?
+        \item Are promotions lifting revenue without hurting margin?
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================ slide 4
+\begin{frame}{Data Sources}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item Eleven raw CSV files under \texttt{data/raw/}.
+        \item Synthetic but \textbf{deterministic} --- every run reproduces
+              the same warehouse and results.
+        \item Volumes comfortably exceed the assignment minimums.
+        \item Includes promotions, channels, payment methods, and a bonus
+              inventory-snapshot source.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}lr@{}}
+        \toprule
+        \textbf{Dataset} & \textbf{Records}\\
+        \midrule
+        Customers               & 150\\
+        Products                & 150\\
+        Branches                & 12\\
+        Suppliers               & 25\\
+        Orders / Payments       & 1{,}250\\
+        Sales line transactions & 3{,}555\\
+        Inventory snapshots     & 1{,}800\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================ slide 5
+\begin{frame}[fragile]{Big Data Architecture}
+  \centering
+  A multi-zone pipeline from operational sources to analytical outputs.
+  \vspace{0.25cm}
+
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    font=\sffamily,
+    stage/.style={rectangle,rounded corners=4pt,draw=#1,line width=1pt,
+                  top color=#1!12,bottom color=white,
+                  text width=3.6cm,minimum height=4.0cm,inner sep=0pt,anchor=north},
+    hdr/.style={rectangle,rounded corners=3pt,fill=#1,text=white,font=\bfseries\small,
+                text width=3.6cm,align=center,minimum height=0.66cm},
+    flow/.style={-{Stealth[length=4mm,width=4mm]},line width=1.3pt,smk}]
+  \def\gap{4.35cm}
+  \foreach \i/\name/\col/\body [count=\c from 0] in {%
+    0/Source Systems/smk/{POS sales\\ Online orders\\ Loyalty programme\\ Product catalogue\\ Supplier files\\ Inventory records},
+    1/Ingestion/smkacc/{Batch CSV extracts\\ Schema checks\\ Landing folder\\ Audit row counts},
+    2/Raw Zone/smkdim/{\texttt{data/raw/*.csv}\\ Immutable source files\\ Volume checks},
+    3/Cleaned Zone/{teal!70!black}/{Type casting\\ Duplicate removal\\ Valid-key filtering\\ Business rules},
+    4/Warehouse Zone/smkfact/{Star schema\\ 8 dimensions\\ \texttt{fact\_sales\_line}\\ \texttt{fact\_inventory}},
+    5/Spark SQL/{red!60!black}/{Temp views\\ 12 queries\\ CTEs \& windows\\ Validation},
+    6/Outputs/smk/{Report\\ Presentation\\ Dashboard charts\\ CSV results}}
+  {
+    \node[stage=\col] (s\i) at (\c*\gap,0) {};
+    \node[hdr=\col,anchor=north] at (s\i.north) {\name};
+    \node[anchor=north west,text width=3.3cm,font=\scriptsize,align=left]
+         at ([yshift=-0.85cm,xshift=0.15cm]s\i.north west) {\body};
+  }
+  \foreach \a/\b in {0/1,1/2,2/3,3/4,4/5,5/6}
+    {\draw[flow] (s\a.east) -- (s\b.west);}
+  \end{tikzpicture}}
+\end{frame}
+
+% ============================================================ slide 6
+\begin{frame}[fragile]{Warehouse Schema --- Star Schema}
+  \centering
+  \resizebox{!}{0.78\textheight}{%
+  \begin{tikzpicture}[
+    font=\sffamily,
+    every node/.style={font=\footnotesize},
+    ent/.style={rectangle split,rectangle split parts=2,draw=#1,line width=1pt,
+                rounded corners=2pt,rectangle split part fill={#1,white},
+                text=white,inner sep=4pt,align=left},
+    fact/.style={ent=smkfact},
+    dim/.style={ent=smkdim},
+    rel/.style={smk,line width=0.9pt},
+    relinv/.style={smkfact,line width=0.9pt,densely dashed}]
+
+  \node[fact] (fs) at (0,2.0)
+    {\bfseries fact\_sales\_line
+     \nodepart[text=black]{two}\scriptsize\ttfamily
+     PK order\_line\_id\\ FK $\times$8 dimensions\\
+     \rmfamily measures: quantity,\\ gross/net sales, cost, profit};
+  \node[fact] (fi) at (0,-9.0)
+    {\bfseries fact\_inventory\_snapshot
+     \nodepart[text=black]{two}\scriptsize\ttfamily
+     PK inventory\_snapshot\_id\\ FK date, product, branch\\
+     \rmfamily measures: on\_hand\_qty,\\ stockout\_risk, velocity\_30d};
+
+  \node[dim] (cust)  at (-8.4, 5.0){\bfseries dim\_customer\nodepart[text=black]{two}\scriptsize segment, loyalty\_tier};
+  \node[dim] (sup)   at (-3.4, 7.8){\bfseries dim\_supplier\nodepart[text=black]{two}\scriptsize country, rating};
+  \node[dim] (pay)   at ( 2.2, 8.0){\bfseries dim\_payment\_method\nodepart[text=black]{two}\scriptsize type, provider};
+  \node[dim] (chan)  at ( 7.4, 5.2){\bfseries dim\_channel\nodepart[text=black]{two}\scriptsize channel\_type};
+  \node[dim] (promo) at ( 8.4, 0.4){\bfseries dim\_promotion\nodepart[text=black]{two}\scriptsize discount\_type};
+  \node[dim] (date)  at (-6.0,-3.4){\bfseries dim\_date\nodepart[text=black]{two}\scriptsize day, month, quarter, year};
+  \node[dim] (prod)  at ( 0.0,-3.6){\bfseries dim\_product\nodepart[text=black]{two}\scriptsize category, brand, price};
+  \node[dim] (brn)   at ( 6.0,-3.4){\bfseries dim\_branch\nodepart[text=black]{two}\scriptsize city, region, type};
+
+  \foreach \d in {cust,sup,pay,chan,promo,date,prod,brn}{\draw[rel] (\d) -- (fs);}
+  \foreach \d in {date,prod,brn}{\draw[relinv] (\d) -- (fi);}
+  \end{tikzpicture}}
+\end{frame}
+
+% ============================================================ slide 7
+\begin{frame}{Spark SQL Implementation}
+  \begin{enumerate}
+    \item Loaded the eleven source CSV files into Spark DataFrames.
+    \item Cleaned and type-cast the source data.
+    \item Built surrogate-keyed dimensions and two fact tables.
+    \item Registered Spark SQL views; exported warehouse Parquet outputs.
+    \item Validated row counts, keys, and warehouse completeness.
+  \end{enumerate}
+  \vspace{0.3cm}
+  \begin{beamercolorbox}[rounded=true,wd=\textwidth,sep=8pt]{}
+    \color{smkacc}\textbf{Advanced SQL:} the twelve queries use common table
+    expressions and window functions (\texttt{RANK}, \texttt{ROW\_NUMBER})
+    --- not plain \texttt{SELECT} statements.
+  \end{beamercolorbox}
+\end{frame}
+
+% ============================================================ slide 8
+\begin{frame}{Sample Analytical Results}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{\color{smk}Top branches by revenue}\\[2pt]
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Branch & Revenue & Margin\%\\
+        \midrule
+        Suez      & 1{,}071{,}488 & 29.9\\
+        Ismailia  & 969{,}738 & 32.4\\
+        Port Said & 966{,}003 & 34.5\\
+        Damanhur  & 962{,}924 & 31.6\\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.4cm}
+
+      \textbf{\color{smk}Channel performance}\\[2pt]
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Channel & Revenue & AOV\\
+        \midrule
+        In-store   & 7{,}220{,}142 & 8{,}925\\
+        Online     & 2{,}510{,}368 & 8{,}717\\
+        Mobile App & 1{,}353{,}138 & 8{,}844\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{\color{smk}Category revenue \& profit}\\[2pt]
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Category & Revenue & Margin\%\\
+        \midrule
+        Electronics (Phones) & 2{,}024{,}538 & 20.5\\
+        Electronics (Acc.)   & 1{,}213{,}303 & 24.6\\
+        Clothing (Footwear)  & 943{,}502 & 42.3\\
+        Clothing (Kids)      & 732{,}072 & 41.9\\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.3cm}
+
+      \begin{itemize}\footnotesize
+        \item Revenue is high in Electronics, but margin is far stronger
+              in Clothing.
+        \item All channels show similar order value --- digital is a
+              growth opportunity.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================ slide 9
+\begin{frame}{Bonus Dashboard Insights}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{monthly_revenue_trend.png}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{category_revenue.png}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{itemize}\small
+    \item Bonus deliverables: an inventory-risk fact table, dashboard KPI
+          charts, advanced SQL, and exported CSV query results.
+    \item Sales show clear seasonality --- peaks in March, July, September.
+  \end{itemize}
+\end{frame}
+
+% ============================================================ slide 10
+\begin{frame}{Recommendations and Conclusion}
+  \begin{itemize}
+    \item Replenish fast-moving, low-stock products before stockouts occur.
+    \item Use category and supplier profitability to guide buying and
+          supplier negotiations.
+    \item Target loyalty promotions by customer segment and branch-level AOV.
+    \item Use regional rankings to prioritise staffing, campaigns, and
+          expansion --- the Canal region leads.
+    \item Grow the online and mobile channels: equal order value, far less
+          volume.
+  \end{itemize}
+  \vspace{0.3cm}
+  \begin{beamercolorbox}[rounded=true,wd=\textwidth,sep=8pt]{}
+    \color{smkacc}\textbf{Conclusion:} the project covers all required
+    deliverables --- star schema, 12 Spark SQL queries, full validation ---
+    and adds dashboard and inventory-risk bonus analytics.
+  \end{beamercolorbox}
+  \vspace{0.35cm}
+  \centering{\color{smk}\bfseries Thank you --- Questions?}
+\end{frame}
+
+\end{document}

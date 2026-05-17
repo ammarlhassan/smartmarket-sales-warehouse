@@ -1,0 +1,151 @@
+customer_id,customer_name,gender,age,age_group,city,region,loyalty_tier,customer_segment,join_date
+C0001,Youssef Samir,Male,42,36-50,Cairo,Greater Cairo,Silver,Regular Shoppers,2023-07-19
+C0002,Nada Ibrahim,Male,33,26-35,Mansoura,Delta,Bronze,Value Seekers,2022-06-15
+C0003,Laila Samir,Male,62,51+,Aswan,Upper Egypt,Bronze,Value Seekers,2023-10-16
+C0004,Ali Nabil,Female,30,26-35,Luxor,Upper Egypt,Gold,Loyal Families,2024-06-08
+C0005,Hassan Ali,Female,55,51+,Tanta,Delta,Gold,Loyal Families,2023-02-03
+C0006,Farah Fathy,Male,18,18-25,Cairo,Greater Cairo,Bronze,Value Seekers,2024-07-05
+C0007,Laila Mostafa,Male,31,26-35,Cairo,Greater Cairo,Silver,Regular Shoppers,2024-05-07
+C0008,Ali Nabil,Male,47,36-50,Cairo,Greater Cairo,Bronze,Value Seekers,2022-03-05
+C0009,Khaled Saleh,Female,65,51+,Mansoura,Delta,Silver,Regular Shoppers,2024-10-24
+C0010,Hana Nabil,Male,34,26-35,Mansoura,Delta,Platinum,Premium Customers,2025-02-07
+C0011,Reem Mansour,Female,21,18-25,Damanhur,Delta,Gold,Loyal Families,2022-08-09
+C0012,Tamer Samir,Male,61,51+,Mansoura,Delta,Silver,Regular Shoppers,2024-12-01
+C0013,Salma Mostafa,Female,48,36-50,Aswan,Upper Egypt,Silver,Regular Shoppers,2022-02-07
+C0014,Reem Fathy,Male,67,51+,Suez,Canal,Silver,Regular Shoppers,2023-02-09
+C0015,Farah Kamel,Female,63,51+,Aswan,Upper Egypt,Bronze,Value Seekers,2023-11-30
+C0016,Mostafa Kamel,Male,36,36-50,Ismailia,Canal,Silver,Regular Shoppers,2023-02-17
+C0017,Hassan Ibrahim,Male,28,26-35,Suez,Canal,Gold,Loyal Families,2022-09-08
+C0018,Ahmed Ali,Female,57,51+,Hurghada,Red Sea,Bronze,Value Seekers,2023-03-16
+C0019,Ali Hassan,Female,67,51+,Luxor,Upper Egypt,Gold,Loyal Families,2022-11-27
+C0020,Mariam Saleh,Female,51,51+,Aswan,Upper Egypt,Platinum,Premium Customers,2022-09-05
+C0021,Reem Ibrahim,Female,47,36-50,Alexandria,North Coast,Bronze,Value Seekers,2022-01-04
+C0022,Ali Samir,Male,49,36-50,Luxor,Upper Egypt,Platinum,Premium Customers,2022-03-22
+C0023,Mariam Fathy,Male,41,36-50,Hurghada,Red Sea,Silver,Regular Shoppers,2022-02-10
+C0024,Khaled Saleh,Male,58,51+,Cairo,Greater Cairo,Silver,Regular Shoppers,2023-03-04
+C0025,Farah Ibrahim,Male,52,51+,Port Said,Canal,Bronze,Value Seekers,2022-11-26
+C0026,Rana Hassan,Male,71,51+,Tanta,Delta,Silver,Regular Shoppers,2023-09-28
+C0027,Mariam Mansour,Female,24,18-25,Cairo,Greater Cairo,Bronze,Value Seekers,2022-01-12
+C0028,Ali Ibrahim,Female,19,18-25,Giza,Greater Cairo,Silver,Regular Shoppers,2023-05-25
+C0029,Mostafa Fathy,Male,25,18-25,Port Said,Canal,Silver,Regular Shoppers,2024-03-27
+C0030,Mariam Samir,Male,40,36-50,Luxor,Upper Egypt,Bronze,Value Seekers,2022-04-27
+C0031,Dina Kamel,Female,43,36-50,Tanta,Delta,Silver,Regular Shoppers,2023-08-19
+C0032,Hassan Ibrahim,Male,61,51+,Suez,Canal,Silver,Regular Shoppers,2023-08-17
+C0033,Ali Hassan,Male,47,36-50,Aswan,Upper Egypt,Silver,Regular Shoppers,2024-08-16
+C0034,Tamer Ali,Male,60,51+,Hurghada,Red Sea,Silver,Regular Shoppers,2024-10-20
+C0035,Mariam Hassan,Female,62,51+,Giza,Greater Cairo,Silver,Regular Shoppers,2022-07-05
+C0036,Nada Mansour,Male,68,51+,Giza,Greater Cairo,Silver,Regular Shoppers,2024-06-16
+C0037,Mariam Samir,Male,21,18-25,Damanhur,Delta,Gold,Loyal Families,2024-08-23
+C0038,Mostafa Ibrahim,Female,58,51+,Ismailia,Canal,Platinum,Premium Customers,2023-01-29
+C0039,Khaled Samir,Female,61,51+,Port Said,Canal,Bronze,Value Seekers,2024-04-11
+C0040,Hana Ibrahim,Male,32,26-35,Mansoura,Delta,Gold,Loyal Families,2024-04-24
+C0041,Hassan Ali,Male,43,36-50,Port Said,Canal,Bronze,Value Seekers,2023-09-02
+C0042,Dina Mostafa,Female,58,51+,Ismailia,Canal,Bronze,Value Seekers,2023-09-19
+C0043,Khaled Fathy,Male,29,26-35,Hurghada,Red Sea,Silver,Regular Shoppers,2023-03-20
+C0044,Laila Mansour,Male,58,51+,Ismailia,Canal,Gold,Loyal Families,2022-04-15
+C0045,Reem Ibrahim,Female,18,18-25,Giza,Greater Cairo,Silver,Regular Shoppers,2024-08-22
+C0046,Tamer Fathy,Male,59,51+,Hurghada,Red Sea,Gold,Loyal Families,2022-02-09
+C0047,Rana Ibrahim,Female,56,51+,Suez,Canal,Silver,Regular Shoppers,2024-01-23
+C0048,Nada Hassan,Female,18,18-25,Suez,Canal,Silver,Regular Shoppers,2025-01-01
+C0049,Nada Ali,Male,27,26-35,Suez,Canal,Silver,Regular Shoppers,2022-10-08
+C0050,Ahmed Mansour,Male,39,36-50,Mansoura,Delta,Gold,Loyal Families,2024-09-04
+C0051,Ali Hassan,Female,47,36-50,Tanta,Delta,Silver,Regular Shoppers,2022-01-28
+C0052,Mariam Kamel,Female,43,36-50,Luxor,Upper Egypt,Gold,Loyal Families,2024-01-30
+C0053,Farah Nabil,Female,68,51+,Tanta,Delta,Bronze,Value Seekers,2023-08-07
+C0054,Hassan Saleh,Male,32,26-35,Damanhur,Delta,Gold,Loyal Families,2022-06-30
+C0055,Mariam Samir,Female,18,18-25,Damanhur,Delta,Gold,Loyal Families,2023-11-22
+C0056,Khaled Samir,Female,38,36-50,Hurghada,Red Sea,Silver,Regular Shoppers,2023-01-06
+C0057,Nada Hassan,Male,29,26-35,Ismailia,Canal,Platinum,Premium Customers,2023-09-23
+C0058,Ali Ibrahim,Female,62,51+,Damanhur,Delta,Silver,Regular Shoppers,2025-02-27
+C0059,Tamer Saleh,Male,58,51+,Cairo,Greater Cairo,Silver,Regular Shoppers,2022-03-21
+C0060,Omar Ali,Male,65,51+,Damanhur,Delta,Silver,Regular Shoppers,2022-01-11
+C0061,Farah Mostafa,Female,68,51+,Cairo,Greater Cairo,Bronze,Value Seekers,2025-02-26
+C0062,Nour Nabil,Male,44,36-50,Mansoura,Delta,Bronze,Value Seekers,2024-08-24
+C0063,Reem Fathy,Male,54,51+,Cairo,Greater Cairo,Bronze,Value Seekers,2022-09-22
+C0064,Ali Kamel,Female,42,36-50,Damanhur,Delta,Silver,Regular Shoppers,2024-01-24
+C0065,Nour Ibrahim,Male,47,36-50,Tanta,Delta,Bronze,Value Seekers,2022-01-04
+C0066,Ali Nabil,Male,20,18-25,Giza,Greater Cairo,Silver,Regular Shoppers,2023-07-09
+C0067,Khaled Nabil,Male,44,36-50,Giza,Greater Cairo,Silver,Regular Shoppers,2023-07-15
+C0068,Hassan Saleh,Female,44,36-50,Luxor,Upper Egypt,Platinum,Premium Customers,2024-08-03
+C0069,Mariam Ali,Male,47,36-50,Ismailia,Canal,Platinum,Premium Customers,2023-06-26
+C0070,Hana Hassan,Male,67,51+,Ismailia,Canal,Bronze,Value Seekers,2024-01-29
+C0071,Khaled Ali,Male,43,36-50,Port Said,Canal,Silver,Regular Shoppers,2022-05-02
+C0072,Salma Saleh,Female,51,51+,Giza,Greater Cairo,Bronze,Value Seekers,2024-06-14
+C0073,Salma Mansour,Female,55,51+,Alexandria,North Coast,Gold,Loyal Families,2025-02-14
+C0074,Tamer Nabil,Male,60,51+,Tanta,Delta,Silver,Regular Shoppers,2024-10-21
+C0075,Karim Samir,Female,39,36-50,Port Said,Canal,Silver,Regular Shoppers,2023-05-26
+C0076,Nada Ali,Male,36,36-50,Luxor,Upper Egypt,Bronze,Value Seekers,2024-07-01
+C0077,Rana Mansour,Female,43,36-50,Hurghada,Red Sea,Silver,Regular Shoppers,2023-09-16
+C0078,Karim Samir,Female,67,51+,Suez,Canal,Bronze,Value Seekers,2023-12-10
+C0079,Salma Mansour,Female,49,36-50,Alexandria,North Coast,Silver,Regular Shoppers,2023-02-18
+C0080,Omar Nabil,Female,33,26-35,Port Said,Canal,Gold,Loyal Families,2024-04-09
+C0081,Mariam Ibrahim,Female,27,26-35,Aswan,Upper Egypt,Bronze,Value Seekers,2024-05-31
+C0082,Ali Fathy,Female,30,26-35,Port Said,Canal,Bronze,Value Seekers,2024-05-13
+C0083,Laila Mansour,Female,37,36-50,Ismailia,Canal,Gold,Loyal Families,2023-11-26
+C0084,Hana Mansour,Male,30,26-35,Hurghada,Red Sea,Silver,Regular Shoppers,2024-02-08
+C0085,Malak Kamel,Female,22,18-25,Luxor,Upper Egypt,Bronze,Value Seekers,2022-05-14
+C0086,Nada Mansour,Female,37,36-50,Damanhur,Delta,Gold,Loyal Families,2024-12-18
+C0087,Mariam Mansour,Male,18,18-25,Port Said,Canal,Gold,Loyal Families,2024-02-15
+C0088,Dina Mansour,Female,69,51+,Port Said,Canal,Bronze,Value Seekers,2024-01-28
+C0089,Ali Mansour,Female,59,51+,Suez,Canal,Silver,Regular Shoppers,2023-04-20
+C0090,Nour Ibrahim,Female,66,51+,Suez,Canal,Bronze,Value Seekers,2023-07-07
+C0091,Hassan Samir,Male,49,36-50,Aswan,Upper Egypt,Silver,Regular Shoppers,2024-09-18
+C0092,Mostafa Ali,Female,43,36-50,Hurghada,Red Sea,Silver,Regular Shoppers,2024-03-23
+C0093,Tamer Mansour,Male,30,26-35,Mansoura,Delta,Bronze,Value Seekers,2025-02-14
+C0094,Tamer Nabil,Female,48,36-50,Giza,Greater Cairo,Bronze,Value Seekers,2023-10-05
+C0095,Rana Kamel,Male,50,36-50,Ismailia,Canal,Platinum,Premium Customers,2023-03-09
+C0096,Tamer Mostafa,Male,53,51+,Mansoura,Delta,Bronze,Value Seekers,2024-06-17
+C0097,Nour Kamel,Female,41,36-50,Port Said,Canal,Bronze,Value Seekers,2024-10-19
+C0098,Ahmed Mansour,Female,33,26-35,Alexandria,North Coast,Silver,Regular Shoppers,2022-03-21
+C0099,Karim Mostafa,Male,51,51+,Damanhur,Delta,Gold,Loyal Families,2022-10-06
+C0100,Ali Samir,Female,25,18-25,Tanta,Delta,Bronze,Value Seekers,2024-10-11
+C0101,Ali Mansour,Female,25,18-25,Damanhur,Delta,Silver,Regular Shoppers,2023-05-17
+C0102,Ahmed Kamel,Female,55,51+,Ismailia,Canal,Silver,Regular Shoppers,2023-03-30
+C0103,Omar Mostafa,Male,62,51+,Aswan,Upper Egypt,Bronze,Value Seekers,2022-06-19
+C0104,Farah Hassan,Male,18,18-25,Mansoura,Delta,Silver,Regular Shoppers,2022-03-04
+C0105,Khaled Samir,Female,70,51+,Alexandria,North Coast,Bronze,Value Seekers,2022-02-16
+C0106,Omar Fathy,Male,56,51+,Cairo,Greater Cairo,Silver,Regular Shoppers,2023-10-29
+C0107,Youssef Kamel,Female,57,51+,Mansoura,Delta,Bronze,Value Seekers,2022-12-25
+C0108,Mostafa Kamel,Female,48,36-50,Damanhur,Delta,Bronze,Value Seekers,2023-03-09
+C0109,Salma Mostafa,Male,65,51+,Tanta,Delta,Bronze,Value Seekers,2023-07-18
+C0110,Nada Mostafa,Female,54,51+,Port Said,Canal,Bronze,Value Seekers,2025-02-25
+C0111,Mostafa Saleh,Male,28,26-35,Aswan,Upper Egypt,Bronze,Value Seekers,2022-07-19
+C0112,Salma Nabil,Male,48,36-50,Cairo,Greater Cairo,Silver,Regular Shoppers,2025-02-06
+C0113,Reem Hassan,Male,29,26-35,Hurghada,Red Sea,Silver,Regular Shoppers,2023-03-20
+C0114,Karim Ali,Male,58,51+,Suez,Canal,Bronze,Value Seekers,2023-06-02
+C0115,Reem Ibrahim,Male,58,51+,Alexandria,North Coast,Gold,Loyal Families,2022-09-25
+C0116,Karim Saleh,Female,31,26-35,Aswan,Upper Egypt,Bronze,Value Seekers,2023-12-03
+C0117,Laila Fathy,Female,48,36-50,Cairo,Greater Cairo,Silver,Regular Shoppers,2024-10-09
+C0118,Omar Samir,Male,36,36-50,Hurghada,Red Sea,Silver,Regular Shoppers,2023-05-10
+C0119,Mariam Fathy,Male,19,18-25,Aswan,Upper Egypt,Gold,Loyal Families,2022-02-09
+C0120,Farah Nabil,Male,30,26-35,Mansoura,Delta,Silver,Regular Shoppers,2023-05-05
+C0121,Ahmed Kamel,Male,45,36-50,Suez,Canal,Silver,Regular Shoppers,2025-01-01
+C0122,Ahmed Kamel,Female,55,51+,Cairo,Greater Cairo,Silver,Regular Shoppers,2022-01-30
+C0123,Salma Ali,Female,21,18-25,Luxor,Upper Egypt,Bronze,Value Seekers,2023-08-02
+C0124,Farah Ibrahim,Male,54,51+,Cairo,Greater Cairo,Bronze,Value Seekers,2022-05-20
+C0125,Laila Kamel,Male,40,36-50,Mansoura,Delta,Silver,Regular Shoppers,2023-06-18
+C0126,Karim Fathy,Female,34,26-35,Cairo,Greater Cairo,Gold,Loyal Families,2022-09-27
+C0127,Ahmed Hassan,Female,22,18-25,Ismailia,Canal,Platinum,Premium Customers,2023-02-18
+C0128,Dina Hassan,Male,27,26-35,Port Said,Canal,Bronze,Value Seekers,2024-06-09
+C0129,Nour Fathy,Female,49,36-50,Alexandria,North Coast,Bronze,Value Seekers,2025-02-19
+C0130,Tamer Samir,Female,20,18-25,Port Said,Canal,Gold,Loyal Families,2025-02-23
+C0131,Malak Nabil,Male,42,36-50,Hurghada,Red Sea,Silver,Regular Shoppers,2025-01-04
+C0132,Hana Kamel,Male,49,36-50,Cairo,Greater Cairo,Silver,Regular Shoppers,2024-11-06
+C0133,Mariam Mostafa,Male,64,51+,Giza,Greater Cairo,Gold,Loyal Families,2022-11-17
+C0134,Ali Nabil,Male,30,26-35,Tanta,Delta,Gold,Loyal Families,2024-10-31
+C0135,Karim Hassan,Male,19,18-25,Hurghada,Red Sea,Silver,Regular Shoppers,2023-03-09
+C0136,Mariam Ibrahim,Female,41,36-50,Hurghada,Red Sea,Platinum,Premium Customers,2022-01-21
+C0137,Reem Mostafa,Female,33,26-35,Giza,Greater Cairo,Gold,Loyal Families,2023-04-03
+C0138,Tamer Samir,Female,25,18-25,Giza,Greater Cairo,Bronze,Value Seekers,2022-06-30
+C0139,Omar Samir,Female,24,18-25,Ismailia,Canal,Bronze,Value Seekers,2022-08-12
+C0140,Nada Mansour,Female,39,36-50,Tanta,Delta,Silver,Regular Shoppers,2024-08-19
+C0141,Malak Samir,Male,67,51+,Ismailia,Canal,Silver,Regular Shoppers,2022-12-02
+C0142,Laila Saleh,Male,68,51+,Ismailia,Canal,Gold,Loyal Families,2024-02-28
+C0143,Mostafa Ali,Female,61,51+,Damanhur,Delta,Bronze,Value Seekers,2022-08-30
+C0144,Ahmed Kamel,Male,31,26-35,Damanhur,Delta,Silver,Regular Shoppers,2022-11-04
+C0145,Khaled Fathy,Female,22,18-25,Ismailia,Canal,Gold,Loyal Families,2022-06-20
+C0146,Farah Hassan,Male,25,18-25,Port Said,Canal,Gold,Loyal Families,2024-04-22
+C0147,Salma Mansour,Female,18,18-25,Aswan,Upper Egypt,Silver,Regular Shoppers,2024-12-07
+C0148,Hana Ibrahim,Female,59,51+,Luxor,Upper Egypt,Silver,Regular Shoppers,2022-12-19
+C0149,Nour Fathy,Female,61,51+,Mansoura,Delta,Gold,Loyal Families,2022-11-05
+C0150,Rana Nabil,Female,40,36-50,Tanta,Delta,Bronze,Value Seekers,2024-02-17

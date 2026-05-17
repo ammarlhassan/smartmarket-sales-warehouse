@@ -1,0 +1,26 @@
+product_name,category,branch_name,city,on_hand_qty,reorder_threshold,recent_sales_velocity_30d,days_of_supply
+DailyFarm Grains Item 053,Food,SmartMarket Aswan,Aswan,12,24,0.47,25.5
+PureDrop Water Item 116,Beverages,SmartMarket Ismailia,Ismailia,20,34,0.37,54.1
+Decorly Kitchen Item 027,Home Supplies,SmartMarket Port Said,Port Said,25,36,0.33,75.8
+CoolSip Soft Drinks Item 115,Beverages,SmartMarket Ismailia,Ismailia,14,18,0.3,46.7
+CoolSip Soft Drinks Item 145,Beverages,SmartMarket Cairo,Cairo,23,29,0.3,76.7
+CoolSip Water Item 108,Beverages,SmartMarket Alexandria,Alexandria,14,32,0.27,51.9
+CleanPro Decor Item 095,Home Supplies,SmartMarket Port Said,Port Said,26,27,0.27,96.3
+PureDrop Tea Item 028,Beverages,SmartMarket Luxor,Luxor,17,22,0.23,73.9
+BakeHouse Snacks Item 135,Food,SmartMarket Mansoura,Mansoura,19,21,0.23,82.6
+CoolSip Coffee Item 073,Beverages,SmartMarket Port Said,Port Said,20,25,0.23,87.0
+ColorBox Makeup Item 055,Cosmetics,SmartMarket Mansoura,Mansoura,2,12,0.2,10.0
+FreshWay Bakery Item 057,Food,SmartMarket Mansoura,Mansoura,6,27,0.2,30.0
+CleanPro Kitchen Item 065,Home Supplies,SmartMarket Cairo,Cairo,10,17,0.2,50.0
+CottonLine Kids Item 099,Clothing,SmartMarket Mansoura,Mansoura,10,12,0.2,50.0
+Decorly Bedding Item 089,Home Supplies,SmartMarket Luxor,Luxor,11,29,0.2,55.0
+CleanPro Kitchen Item 047,Home Supplies,SmartMarket Hurghada,Hurghada,13,29,0.2,65.0
+CookMate Cleaning Item 050,Home Supplies,SmartMarket Port Said,Port Said,15,17,0.2,75.0
+CookMate Decor Item 113,Home Supplies,SmartMarket Luxor,Luxor,15,18,0.2,75.0
+CottonLine Kids Item 099,Clothing,SmartMarket Port Said,Port Said,16,31,0.2,80.0
+CleanPro Bedding Item 026,Home Supplies,SmartMarket Damanhur,Damanhur,22,29,0.2,110.0
+MiniMode Women Item 074,Clothing,SmartMarket Port Said,Port Said,23,24,0.2,115.0
+CookMate Kitchen Item 134,Home Supplies,SmartMarket Luxor,Luxor,25,32,0.2,125.0
+HomeNest Decor Item 118,Home Supplies,SmartMarket Cairo,Cairo,29,31,0.2,145.0
+ColorBox Fragrance Item 149,Cosmetics,SmartMarket Suez,Suez,4,14,0.17,23.5
+ColorBox Fragrance Item 128,Cosmetics,SmartMarket Ismailia,Ismailia,8,12,0.17,47.1

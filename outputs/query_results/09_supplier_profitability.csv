@@ -1,0 +1,26 @@
+supplier_name,supplier_country,supplier_rating,total_revenue,total_profit,units_sold,products_sold,profit_margin_pct
+Supplier 14 Trading,China,4.0,1503608.57,375740.57,1104,12,24.99
+Supplier 01 Trading,UAE,4.2,815968.2,286773.21,929,10,35.15
+Supplier 03 Trading,Germany,4.8,590437.95,252123.97,786,7,42.7
+Supplier 24 Trading,UAE,4.9,1209566.3,245570.82,640,8,20.3
+Supplier 08 Trading,China,3.3,644156.46,230293.14,885,9,35.75
+Supplier 11 Trading,Germany,4.5,549660.99,203250.41,752,8,36.98
+Supplier 19 Trading,Turkey,3.6,503509.71,181888.44,617,5,36.12
+Supplier 25 Trading,Turkey,3.5,355831.6,176837.28,346,4,49.7
+Supplier 05 Trading,Germany,3.9,459635.01,161993.96,322,4,35.24
+Supplier 12 Trading,Saudi Arabia,3.9,512693.88,154835.76,467,6,30.2
+Supplier 22 Trading,Saudi Arabia,3.9,484549.74,147752.51,547,7,30.49
+Supplier 13 Trading,UAE,3.7,449587.06,142342.37,711,7,31.66
+Supplier 16 Trading,Turkey,4.1,314309.03,124770.43,501,5,39.7
+Supplier 09 Trading,Turkey,3.2,426011.79,116506.45,206,4,27.35
+Supplier 21 Trading,Saudi Arabia,3.9,283853.77,111404.33,441,4,39.25
+Supplier 15 Trading,Germany,4.0,285457.55,103905.73,775,8,36.4
+Supplier 17 Trading,China,4.7,307271.99,95005.97,562,7,30.92
+Supplier 10 Trading,UAE,4.9,230036.95,90114.66,196,2,39.17
+Supplier 07 Trading,UAE,3.4,231223.95,72830.17,676,5,31.5
+Supplier 18 Trading,Germany,4.4,175434.09,65685.17,560,6,37.44
+Supplier 04 Trading,Turkey,4.7,214097.9,65393.8,466,6,30.54
+Supplier 02 Trading,Turkey,4.1,276142.96,58992.99,668,6,21.36
+Supplier 23 Trading,China,4.3,126136.5,53308.46,242,2,42.26
+Supplier 06 Trading,Turkey,4.5,85384.05,33209.07,483,4,38.89
+Supplier 20 Trading,Germany,4.7,49082.15,17561.28,590,4,35.78

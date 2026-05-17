@@ -1,0 +1,13 @@
+region,city,total_revenue,total_profit,orders,profit_margin_pct
+Canal,Suez,1071487.75,320712.96,107,29.93
+Canal,Ismailia,969738.42,314078.48,108,32.39
+Canal,Port Said,966002.95,332965.14,110,34.47
+Delta,Damanhur,962923.59,304506.39,104,31.62
+Greater Cairo,Cairo,949971.17,306018.58,105,32.21
+Red Sea,Hurghada,933326.92,308036.49,115,33.0
+Upper Egypt,Aswan,927733.51,297020.54,97,32.02
+Delta,Mansoura,924418.66,294722.84,99,31.88
+Upper Egypt,Luxor,898266.85,282879.05,103,31.49
+Delta,Tanta,861005.8,284647.03,96,33.06
+North Coast,Alexandria,857413.9,263920.2,109,30.78
+Greater Cairo,Giza,761358.63,258583.25,97,33.96

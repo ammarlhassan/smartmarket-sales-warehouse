@@ -1,0 +1,151 @@
+product_id,product_name,category,subcategory,brand,supplier_id,list_price,standard_cost,active_flag
+P0001,BeanCraft Water Item 001,Beverages,Water,CoolSip,S023,81.21,58.37,Y
+P0002,Aura Makeup Item 002,Cosmetics,Makeup,GlowLab,S014,881.44,423.11,Y
+P0003,TechNova Phones Item 003,Electronics,Phones,HomeTech,S012,2046.44,1389.24,Y
+P0004,GoldenGrain Bakery Item 004,Food,Bakery,BakeHouse,S025,32.96,22.36,Y
+P0005,FreshWay Dairy Item 005,Food,Dairy,BakeHouse,S004,62.26,44.64,Y
+P0006,DailyFarm Dairy Item 006,Food,Dairy,GoldenGrain,S002,45.73,30.48,Y
+P0007,HomeTech Phones Item 007,Electronics,Phones,HomeTech,S014,9116.62,7297.89,Y
+P0008,UrbanFit Women Item 008,Clothing,Women,MiniMode,S012,569.44,364.25,Y
+P0009,Voltix Accessories Item 009,Electronics,Accessories,TechNova,S022,1474.83,959.44,Y
+P0010,Voltix Phones Item 010,Electronics,Phones,TechNova,S011,5568.07,3674.03,Y
+P0011,ColorBox Skin Care Item 011,Cosmetics,Skin Care,SilkCare,S002,216.34,94.01,Y
+P0012,SoundMax Accessories Item 012,Electronics,Accessories,TechNova,S018,2291.59,1469.35,Y
+P0013,HomeNest Kitchen Item 013,Home Supplies,Kitchen,CleanPro,S024,49.95,25.47,Y
+P0014,SilkCare Makeup Item 014,Cosmetics,Makeup,ColorBox,S008,381.68,175.08,Y
+P0015,HomeNest Decor Item 015,Home Supplies,Decor,Decorly,S001,730.57,522.41,Y
+P0016,GlowLab Hair Care Item 016,Cosmetics,Hair Care,Aura,S017,308.29,189.54,Y
+P0017,UrbanFit Footwear Item 017,Clothing,Footwear,UrbanFit,S003,1765.42,1056.57,Y
+P0018,UrbanFit Footwear Item 018,Clothing,Footwear,MiniMode,S001,2128.54,996.9,Y
+P0019,CottonLine Men Item 019,Clothing,Men,MiniMode,S014,1237.51,761.34,Y
+P0020,CoolSip Water Item 020,Beverages,Water,BeanCraft,S016,177.91,101.65,Y
+P0021,GlowLab Makeup Item 021,Cosmetics,Makeup,GlowLab,S019,880.33,581.25,Y
+P0022,Aura Fragrance Item 022,Cosmetics,Fragrance,SilkCare,S015,693.13,319.27,Y
+P0023,SoundMax Phones Item 023,Electronics,Phones,SoundMax,S007,3885.57,2696.59,Y
+P0024,TeaTime Soft Drinks Item 024,Beverages,Soft Drinks,BeanCraft,S015,97.06,53.69,Y
+P0025,PureDrop Soft Drinks Item 025,Beverages,Soft Drinks,CoolSip,S007,129.15,69.29,Y
+P0026,CleanPro Bedding Item 026,Home Supplies,Bedding,CookMate,S014,1582.03,1046.08,Y
+P0027,Decorly Kitchen Item 027,Home Supplies,Kitchen,HomeNest,S011,354.57,192.62,Y
+P0028,PureDrop Tea Item 028,Beverages,Tea,BeanCraft,S020,46.67,27.16,Y
+P0029,MiniMode Women Item 029,Clothing,Women,MiniMode,S003,321.86,225.15,Y
+P0030,MiniMode Kids Item 030,Clothing,Kids,StepWay,S008,823.25,575.29,Y
+P0031,BeanCraft Soft Drinks Item 031,Beverages,Soft Drinks,TeaTime,S006,158.22,95.52,Y
+P0032,Voltix Accessories Item 032,Electronics,Accessories,HomeTech,S009,4689.66,3495.53,Y
+P0033,CoolSip Coffee Item 033,Beverages,Coffee,BeanCraft,S015,110.66,77.97,Y
+P0034,CleanPro Kitchen Item 034,Home Supplies,Kitchen,HomeNest,S024,1500.42,960.72,Y
+P0035,StepWay Footwear Item 035,Clothing,Footwear,MiniMode,S025,2176.49,988.23,Y
+P0036,CoolSip Coffee Item 036,Beverages,Coffee,CoolSip,S018,99.7,67.74,Y
+P0037,Decorly Kitchen Item 037,Home Supplies,Kitchen,CookMate,S011,1104.52,580.67,Y
+P0038,ColorBox Hair Care Item 038,Cosmetics,Hair Care,GlowLab,S013,390.8,210.61,Y
+P0039,BeanCraft Water Item 039,Beverages,Water,TeaTime,S008,52.57,35.51,Y
+P0040,UrbanFit Footwear Item 040,Clothing,Footwear,UrbanFit,S010,1466.77,947.32,Y
+P0041,GlowLab Makeup Item 041,Cosmetics,Makeup,ColorBox,S016,113.66,59.22,Y
+P0042,HomeTech Accessories Item 042,Electronics,Accessories,HomeTech,S013,7597.05,5038.09,Y
+P0043,Voltix Phones Item 043,Electronics,Phones,Voltix,S014,4747.62,3762.64,Y
+P0044,HomeTech Accessories Item 044,Electronics,Accessories,HomeTech,S004,1658.34,1309.97,Y
+P0045,StepWay Women Item 045,Clothing,Women,UrbanFit,S020,324.33,211.57,Y
+P0046,Decorly Decor Item 046,Home Supplies,Decor,Decorly,S013,637.88,452.85,Y
+P0047,CleanPro Kitchen Item 047,Home Supplies,Kitchen,Decorly,S025,289.73,182.46,Y
+P0048,Aura Makeup Item 048,Cosmetics,Makeup,ColorBox,S010,896.42,421.43,Y
+P0049,TeaTime Water Item 049,Beverages,Water,PureDrop,S021,87.44,47.34,Y
+P0050,CookMate Cleaning Item 050,Home Supplies,Cleaning,CookMate,S021,1562.13,942.16,Y
+P0051,HomeNest Bedding Item 051,Home Supplies,Bedding,Decorly,S004,1021.26,591.35,Y
+P0052,UrbanFit Footwear Item 052,Clothing,Footwear,MiniMode,S024,752.11,438.8,Y
+P0053,DailyFarm Grains Item 053,Food,Grains,GoldenGrain,S003,168.11,119.72,Y
+P0054,PureDrop Juice Item 054,Beverages,Juice,CoolSip,S024,27.78,19.15,Y
+P0055,ColorBox Makeup Item 055,Cosmetics,Makeup,ColorBox,S014,607.09,403.18,Y
+P0056,BeanCraft Coffee Item 056,Beverages,Coffee,PureDrop,S006,144.88,81.16,Y
+P0057,FreshWay Bakery Item 057,Food,Bakery,BakeHouse,S003,95.45,65.35,Y
+P0058,DailyFarm Frozen Item 058,Food,Frozen,FreshWay,S018,102.35,73.41,Y
+P0059,GlowLab Makeup Item 059,Cosmetics,Makeup,GlowLab,S017,504.59,332.73,Y
+P0060,StepWay Men Item 060,Clothing,Men,MiniMode,S011,1076.18,583.48,Y
+P0061,TechNova Accessories Item 061,Electronics,Accessories,TechNova,S024,5739.95,4687.94,Y
+P0062,SoundMax Audio Item 062,Electronics,Audio,SoundMax,S002,3950.78,3254.66,Y
+P0063,UrbanFit Footwear Item 063,Clothing,Footwear,CottonLine,S008,2058.4,1296.81,Y
+P0064,CookMate Cleaning Item 064,Home Supplies,Cleaning,HomeNest,S006,435.17,292.51,Y
+P0065,CleanPro Kitchen Item 065,Home Supplies,Kitchen,HomeNest,S025,1431.24,744.09,Y
+P0066,DailyFarm Frozen Item 066,Food,Frozen,GoldenGrain,S011,92.56,64.42,Y
+P0067,Decorly Bedding Item 067,Home Supplies,Bedding,HomeNest,S021,548.43,304.24,Y
+P0068,CookMate Bedding Item 068,Home Supplies,Bedding,Decorly,S014,105.38,71.96,Y
+P0069,HomeNest Bedding Item 069,Home Supplies,Bedding,CleanPro,S018,177.71,98.13,Y
+P0070,CookMate Kitchen Item 070,Home Supplies,Kitchen,Decorly,S013,398.24,254.55,Y
+P0071,Voltix Audio Item 071,Electronics,Audio,SoundMax,S004,926.72,689.34,Y
+P0072,Aura Makeup Item 072,Cosmetics,Makeup,GlowLab,S007,321.9,204.89,Y
+P0073,CoolSip Coffee Item 073,Beverages,Coffee,TeaTime,S022,194.03,131.17,Y
+P0074,MiniMode Women Item 074,Clothing,Women,UrbanFit,S019,2128.14,1250.05,Y
+P0075,HomeTech Accessories Item 075,Electronics,Accessories,HomeTech,S017,193.03,150.89,Y
+P0076,HomeNest Decor Item 076,Home Supplies,Decor,HomeNest,S014,225.31,133.43,Y
+P0077,MiniMode Kids Item 077,Clothing,Kids,MiniMode,S001,863.03,493.72,Y
+P0078,SilkCare Fragrance Item 078,Cosmetics,Fragrance,SilkCare,S009,635.45,404.9,Y
+P0079,CookMate Decor Item 079,Home Supplies,Decor,CookMate,S003,1436.18,794.27,Y
+P0080,FreshWay Grains Item 080,Food,Grains,FreshWay,S022,66.7,42.07,Y
+P0081,FreshWay Dairy Item 081,Food,Dairy,BakeHouse,S007,50.97,35.82,Y
+P0082,CottonLine Women Item 082,Clothing,Women,MiniMode,S008,586.98,294.1,Y
+P0083,ColorBox Fragrance Item 083,Cosmetics,Fragrance,ColorBox,S004,411.68,211.36,Y
+P0084,Voltix Small Appliances Item 084,Electronics,Small Appliances,Voltix,S009,5169.14,3614.01,Y
+P0085,Aura Hair Care Item 085,Cosmetics,Hair Care,GlowLab,S022,112.46,47.36,Y
+P0086,DailyFarm Bakery Item 086,Food,Bakery,DailyFarm,S015,147.03,91.79,Y
+P0087,CottonLine Men Item 087,Clothing,Men,StepWay,S019,578.12,261.51,Y
+P0088,TechNova Small Appliances Item 088,Electronics,Small Appliances,TechNova,S005,1928.35,1309.0,Y
+P0089,Decorly Bedding Item 089,Home Supplies,Bedding,CookMate,S005,1695.06,1229.74,Y
+P0090,CottonLine Men Item 090,Clothing,Men,UrbanFit,S022,1035.31,569.99,Y
+P0091,StepWay Men Item 091,Clothing,Men,StepWay,S023,1329.29,710.62,Y
+P0092,CottonLine Men Item 092,Clothing,Men,UrbanFit,S012,1746.62,981.21,Y
+P0093,StepWay Footwear Item 093,Clothing,Footwear,StepWay,S014,473.26,314.41,Y
+P0094,PureDrop Coffee Item 094,Beverages,Coffee,BeanCraft,S011,56.27,32.28,Y
+P0095,CleanPro Decor Item 095,Home Supplies,Decor,CleanPro,S008,1173.61,728.27,Y
+P0096,PureDrop Coffee Item 096,Beverages,Coffee,TeaTime,S015,36.51,26.24,Y
+P0097,DailyFarm Snacks Item 097,Food,Snacks,DailyFarm,S013,98.59,72.77,Y
+P0098,HomeTech Audio Item 098,Electronics,Audio,SoundMax,S024,5309.56,3765.24,Y
+P0099,CottonLine Kids Item 099,Clothing,Kids,MiniMode,S002,510.8,301.05,Y
+P0100,HomeNest Decor Item 100,Home Supplies,Decor,CookMate,S003,534.75,332.37,Y
+P0101,PureDrop Tea Item 101,Beverages,Tea,BeanCraft,S001,132.96,94.22,Y
+P0102,CottonLine Women Item 102,Clothing,Women,CottonLine,S016,1851.62,1119.4,Y
+P0103,HomeNest Bedding Item 103,Home Supplies,Bedding,CleanPro,S001,859.66,522.17,Y
+P0104,UrbanFit Kids Item 104,Clothing,Kids,CottonLine,S005,1747.81,889.09,Y
+P0105,BakeHouse Grains Item 105,Food,Grains,DailyFarm,S001,60.08,35.91,Y
+P0106,HomeNest Decor Item 106,Home Supplies,Decor,HomeNest,S001,908.8,505.13,Y
+P0107,DailyFarm Frozen Item 107,Food,Frozen,BakeHouse,S012,99.93,71.19,Y
+P0108,CoolSip Water Item 108,Beverages,Water,TeaTime,S011,106.5,75.16,Y
+P0109,CoolSip Water Item 109,Beverages,Water,CoolSip,S007,81.84,58.07,Y
+P0110,TechNova Audio Item 110,Electronics,Audio,TechNova,S012,4942.91,4071.56,Y
+P0111,UrbanFit Footwear Item 111,Clothing,Footwear,CottonLine,S016,263.38,134.47,Y
+P0112,HomeTech Accessories Item 112,Electronics,Accessories,HomeTech,S015,4737.03,3269.41,Y
+P0113,CookMate Decor Item 113,Home Supplies,Decor,CookMate,S001,1396.7,1000.28,Y
+P0114,FreshWay Snacks Item 114,Food,Snacks,DailyFarm,S017,78.0,58.17,Y
+P0115,CoolSip Soft Drinks Item 115,Beverages,Soft Drinks,BeanCraft,S002,18.5,11.63,Y
+P0116,PureDrop Water Item 116,Beverages,Water,TeaTime,S019,120.33,80.38,Y
+P0117,BakeHouse Dairy Item 117,Food,Dairy,GoldenGrain,S013,32.76,22.6,Y
+P0118,HomeNest Decor Item 118,Home Supplies,Decor,Decorly,S021,661.46,383.43,Y
+P0119,SilkCare Fragrance Item 119,Cosmetics,Fragrance,ColorBox,S001,293.5,164.1,Y
+P0120,SoundMax Audio Item 120,Electronics,Audio,HomeTech,S017,3389.85,2371.63,Y
+P0121,PureDrop Soft Drinks Item 121,Beverages,Soft Drinks,BeanCraft,S020,58.19,33.07,Y
+P0122,TeaTime Water Item 122,Beverages,Water,PureDrop,S020,53.2,35.23,Y
+P0123,TeaTime Juice Item 123,Beverages,Juice,BeanCraft,S024,35.66,25.2,Y
+P0124,HomeTech Small Appliances Item 124,Electronics,Small Appliances,HomeTech,S001,3597.06,2432.99,Y
+P0125,PureDrop Tea Item 125,Beverages,Tea,CoolSip,S008,65.75,41.86,Y
+P0126,HomeTech Small Appliances Item 126,Electronics,Small Appliances,TechNova,S005,296.76,189.93,Y
+P0127,Voltix Small Appliances Item 127,Electronics,Small Appliances,Voltix,S008,3095.01,2035.21,Y
+P0128,ColorBox Fragrance Item 128,Cosmetics,Fragrance,ColorBox,S018,510.33,278.84,Y
+P0129,UrbanFit Kids Item 129,Clothing,Kids,CottonLine,S019,1608.35,1111.4,Y
+P0130,CleanPro Kitchen Item 130,Home Supplies,Kitchen,HomeNest,S002,47.08,27.04,Y
+P0131,SilkCare Fragrance Item 131,Cosmetics,Fragrance,Aura,S012,844.98,532.9,Y
+P0132,ColorBox Skin Care Item 132,Cosmetics,Skin Care,Aura,S015,527.08,286.92,Y
+P0133,CookMate Decor Item 133,Home Supplies,Decor,Decorly,S015,87.15,55.63,Y
+P0134,CookMate Kitchen Item 134,Home Supplies,Kitchen,HomeNest,S014,1524.56,1086.21,Y
+P0135,BakeHouse Snacks Item 135,Food,Snacks,FreshWay,S013,46.89,28.62,Y
+P0136,TechNova Phones Item 136,Electronics,Phones,SoundMax,S024,9273.03,7691.18,Y
+P0137,FreshWay Snacks Item 137,Food,Snacks,FreshWay,S011,98.86,57.77,Y
+P0138,CoolSip Tea Item 138,Beverages,Tea,TeaTime,S014,185.04,129.62,Y
+P0139,HomeTech Phones Item 139,Electronics,Phones,TechNova,S022,6479.59,5328.91,Y
+P0140,SoundMax Small Appliances Item 140,Electronics,Small Appliances,SoundMax,S009,367.16,273.42,Y
+P0141,ColorBox Fragrance Item 141,Cosmetics,Fragrance,Aura,S016,578.33,319.52,Y
+P0142,BeanCraft Tea Item 142,Beverages,Tea,PureDrop,S008,210.01,133.49,Y
+P0143,Decorly Cleaning Item 143,Home Supplies,Cleaning,Decorly,S017,1141.73,805.03,Y
+P0144,BakeHouse Snacks Item 144,Food,Snacks,FreshWay,S004,154.98,92.81,Y
+P0145,CoolSip Soft Drinks Item 145,Beverages,Soft Drinks,CoolSip,S014,207.15,118.22,Y
+P0146,CottonLine Women Item 146,Clothing,Women,StepWay,S017,328.84,181.05,Y
+P0147,CoolSip Soft Drinks Item 147,Beverages,Soft Drinks,BeanCraft,S018,187.9,107.47,Y
+P0148,CottonLine Kids Item 148,Clothing,Kids,StepWay,S003,1867.89,866.06,Y
+P0149,ColorBox Fragrance Item 149,Cosmetics,Fragrance,Aura,S006,116.5,55.5,Y
+P0150,CottonLine Footwear Item 150,Clothing,Footwear,StepWay,S022,1563.19,741.96,Y

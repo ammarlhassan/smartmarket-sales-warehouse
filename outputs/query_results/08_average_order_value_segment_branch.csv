@@ -1,0 +1,31 @@
+customer_segment,branch_name,city,orders,average_order_value,average_order_profit
+Premium Customers,SmartMarket Aswan,Aswan,10,12250.39,3919.28
+Loyal Families,SmartMarket Suez,Suez,24,11982.46,3416.18
+Loyal Families,SmartMarket Port Said,Port Said,15,11582.73,4028.81
+Loyal Families,SmartMarket Damanhur,Damanhur,23,11174.4,3094.28
+Loyal Families,SmartMarket Ismailia,Ismailia,22,10812.12,3609.77
+Regular Shoppers,SmartMarket Cairo,Cairo,41,10726.21,3317.03
+Value Seekers,SmartMarket Luxor,Luxor,31,10438.81,3188.67
+Regular Shoppers,SmartMarket Aswan,Aswan,35,10140.85,3490.59
+Value Seekers,SmartMarket Suez,Suez,37,9895.25,2983.39
+Loyal Families,SmartMarket Mansoura,Mansoura,22,9816.03,3137.89
+Loyal Families,SmartMarket Tanta,Tanta,21,9763.44,3035.19
+Regular Shoppers,SmartMarket Mansoura,Mansoura,36,9630.68,3030.12
+Regular Shoppers,SmartMarket Suez,Suez,38,9592.38,2921.36
+Premium Customers,SmartMarket Mansoura,Mansoura,8,9529.05,2853.72
+Loyal Families,SmartMarket Giza,Giza,20,9469.4,2867.08
+Premium Customers,SmartMarket Luxor,Luxor,7,9348.04,3064.12
+Value Seekers,SmartMarket Aswan,Aswan,26,9192.54,2777.0
+Regular Shoppers,SmartMarket Ismailia,Ismailia,47,9170.2,2866.76
+Value Seekers,SmartMarket Tanta,Tanta,35,9162.22,2973.74
+Loyal Families,SmartMarket Cairo,Cairo,24,9092.24,3122.93
+Premium Customers,SmartMarket Tanta,Tanta,5,8939.94,2374.33
+Value Seekers,SmartMarket Damanhur,Damanhur,36,8887.53,3129.67
+Value Seekers,SmartMarket Mansoura,Mansoura,33,8652.4,2841.68
+Regular Shoppers,SmartMarket Damanhur,Damanhur,36,8617.81,2711.15
+Regular Shoppers,SmartMarket Port Said,Port Said,43,8501.53,2946.49
+Value Seekers,SmartMarket Hurghada,Hurghada,42,8487.87,2937.06
+Value Seekers,SmartMarket Giza,Giza,30,8440.27,3019.07
+Loyal Families,SmartMarket Alexandria,Alexandria,23,8432.34,2476.13
+Premium Customers,SmartMarket Damanhur,Damanhur,9,8413.31,2563.13
+Loyal Families,SmartMarket Luxor,Luxor,26,8308.68,2618.81

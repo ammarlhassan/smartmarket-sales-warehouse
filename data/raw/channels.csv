@@ -1,0 +1,4 @@
+channel_id,channel_name,channel_type
+CH01,In-store,Physical
+CH02,Online,Digital
+CH03,Mobile App,Digital

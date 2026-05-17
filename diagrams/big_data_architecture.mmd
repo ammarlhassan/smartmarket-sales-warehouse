@@ -1,0 +1,7 @@
+flowchart LR
+    A[Source Systems: POS, Online, Loyalty, Inventory, Supplier] --> B[Ingestion: Batch CSV Extracts]
+    B --> C[Raw Zone: data/raw CSV]
+    C --> D[Cleaned Zone: Types, Deduplication, Valid Keys]
+    D --> E[Warehouse Zone: Star Schema Facts and Dimensions]
+    E --> F[Spark SQL: Views, Queries, Validation]
+    F --> G[Outputs: Report, Dashboard Charts, Presentation, CSV Results]
