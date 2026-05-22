@@ -44,7 +44,3 @@ jupyter lab
 ```
 
 Open `notebooks/smartmarket_warehouse.ipynb` and run all cells.
-
-## Before Submission
-
-Replace all `[Name]` and `[ID]` placeholders in the report and presentation with the two team members' real details. Capture actual notebook screenshots after running on your laptop if the instructor requires screenshots from the live environment.
